@@ -2,16 +2,9 @@ import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, Separ
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
-const GROUP = "Пример печать чеков";
+const GROUP = "Работа с ККМ|Печать чеков|Примеры чеков";
 
-/**Пример печать чеков" (CheckSample01-69.cs, с пропуском 55)
- * в одном файле — один класс с методами вместо 68 отдельных файлов.
- *
- * Для "гигантов" в оригинале (100/128 маркированных позиций, все ставки НДС,
- * все признаки предмета расчёта, все меры количества, все штрихкоды) — там,
- * где C#-файл буквально копирует один и тот же блок по кругу вручную (не
- * цикл!), здесь используется настоящий цикл с тем же итоговым результатом.
- */
+/**Пример печать чеков" */
 class CheckSamples {
     private base(sample: Sample, paymentType: number, taxVariant: number) {
         const { kkm, deviceName, cashierName } = sample;
@@ -1113,6 +1106,143 @@ class CheckSamples {
         const payments = new Payments(); payments.Cash = 2480; kkm.Payments = payments;
         await kkm.PrintCheck();
     }
+    /** PrintCheckReturn: Печать чека возврата (несколько позиций, разные признаки расчёта). */
+    async printCheckReturn({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        kkm.NewRequest();
+        kkm.PaymentType = 2;
+        kkm.TaxVariant = 1;
+
+        const customer = new Customer();
+        customer.Info = "ООО 'Рога и Копыта'";
+        customer.Email = "kuznicov@mail.ru";
+        customer.Vatin = "500100732259";
+        kkm.Customer = customer;
+
+        const payments = new Payments();
+        payments.Cash = 90;
+        kkm.Payments = payments;
+
+        const line1 = new FiscalLine();
+        line1.Name = "Бутылка с водой 1л.";
+        line1.Quantity = 1;
+        line1.MeasurementUnit = "шт";
+        line1.Price = 60;
+        line1.Sum = 60;
+        line1.DiscountSum = 0;
+        line1.Department = 1;
+        line1.Tax = "20";
+        line1.TaxSum = 0;
+        line1.SignMethodCalculation = 1;
+        line1.SignCalculationObject = 10;
+        kkm.Positions.push(line1);
+
+        const line2 = new FiscalLine();
+        line2.Name = "SIMTEK манжета переходная D50х32";
+        line2.Quantity = 1;
+        line2.MeasurementUnit = "шт";
+        line2.Price = 21.85;
+        line2.Sum = 21.85;
+        line2.DiscountSum = 0;
+        line2.Department = 1;
+        line2.Tax = "none";
+        line2.TaxSum = 0;
+        line2.SignMethodCalculation = 1;
+        line2.SignCalculationObject = 10;
+        kkm.Positions.push(line2);
+
+        await kkm.PrintCheck();
+    }
+
+    /** PrintCheckReturnAdvance: Печать чека возврата аванса. */
+    async printCheckReturnAdvance({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        kkm.NewRequest();
+        kkm.Electronically = false;
+        kkm.PaymentType = 2;
+        kkm.TaxVariant = 2;
+
+        const customer = new Customer();
+        customer.Info = "ООО 'Рога и Копыта'";
+        customer.Vatin = "500100732259";
+        customer.Email = "kuznicov@mail.ru";
+        kkm.Customer = customer;
+
+        const payments = new Payments();
+        payments.AdvancePayment = 10;
+        payments.Cash = 0;
+        payments.CashProvision = 0;
+        payments.Credit = 0;
+        payments.ElectronicPayment = 0;
+        kkm.Payments = payments;
+
+        const line = new FiscalLine();
+        line.Name = "Бутылка с водой 1л.";
+        line.Quantity = 1;
+        line.Price = 10;
+        line.Sum = 10;
+        line.DiscountSum = 0;
+        line.Department = 2;
+        line.Tax = "120";
+        line.TaxSum = 0;
+        line.SignMethodCalculation = 3;
+        line.SignCalculationObject = 10;
+        kkm.Positions.push(line);
+
+        await kkm.PrintCheck();
+    }
+
+    /** PrintCheckReturnByFpAsync: Асинхронная печать чека возврата по ФП. */
+    async printCheckReturnByFpAsync({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        kkm.NewRequest();
+        kkm.PaymentType = 2;
+        kkm.TaxVariant = 0;
+        kkm.Electronically = false;
+        kkm.AdditionalAttribute = "1775661887";
+
+        const customer = new Customer();
+        customer.Info = "ООО 'Рога и Копыта'";
+        customer.Email = "kuznicov@mail.ru";
+        customer.Vatin = "500100732259";
+        kkm.Customer = customer;
+
+        const payments = new Payments();
+        payments.Cash = 90;
+        payments.ElectronicPayment = 0;
+        payments.AdvancePayment = 0;
+        payments.Credit = 0;
+        payments.CashProvision = 0;
+        kkm.Payments = payments;
+
+        const line = new FiscalLine();
+        line.Name = "Бутылка с водой 1л.";
+        line.Quantity = 1;
+        line.Price = 73.18;
+        line.Sum = 73.18;
+        line.DiscountSum = 0;
+        line.Department = 1;
+        line.Tax = "20";
+        line.TaxSum = 0;
+        line.SignMethodCalculation = 4;
+        line.SignCalculationObject = 4;
+        kkm.Positions.push(line);
+
+        await kkm.PrintCheckAsync();
+    }
+    
 
 }
 
@@ -1187,6 +1317,9 @@ const definitions: ExampleDefinition[] = [
     { id: "checkSample67", group: GROUP, title: "Единица измерения указана без кода меры количества", method: "POST", run: (s) => examples.checkSample67(s) },
     { id: "checkSample68", group: GROUP, title: "Маркированный товар без указания типа маркировки", method: "POST", run: (s) => examples.checkSample68(s) },
     { id: "checkSample69", group: GROUP, title: "Импортный маркированный подакцизный товар с таможенной декларацией", method: "POST", run: (s) => examples.checkSample69(s) },
+    { id: "printCheckReturn", group: GROUP, title: "Печать чека возврата", method: "POST", run: (s) => examples.printCheckReturn(s) },
+    { id: "printCheckReturnAdvance", group: GROUP, title: "Печать чека возврата аванса", method: "POST", run: (s) => examples.printCheckReturnAdvance(s) },
+    { id: "printCheckReturnByFpAsync", group: GROUP, title: "Асинхронная печать чека возврата по ФП", method: "POST", run: (s) => examples.printCheckReturnByFpAsync(s) },
 ];
 
 export default definitions;

@@ -66,7 +66,7 @@ class Correction105Examples {
 }
 
 const examples = new Correction105Examples();
-const GROUP = "Корректировки ФФД 1.0.5";
+const GROUP = "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.0.5";
 
 const definitions: ExampleDefinition[] = [
     {

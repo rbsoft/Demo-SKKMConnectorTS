@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import type { ConnectionSettings } from "@/lib/connectionSettings";
-import type { ExampleGroupView } from "@/lib/exampleHost";
+import type { ExampleTreeNode } from "@/lib/exampleHost";
 import { ConnectionPanel } from "./ConnectionPanel";
 import { ExampleTree } from "./ExampleTree";
 import { CodeViewer } from "./CodeViewer";
@@ -18,6 +18,7 @@ const DEFAULT_CONNECTION: ConnectionSettings = {
     token: "",
     device: "Emu",
     cashier: "Иванов А.И.",
+    cashierVatin: "500100732259",
     documentId: "",
 };
 
@@ -30,7 +31,6 @@ const STATUS_DOT: Record<Status, string> = {
     error: "bg-[#e06c75]",
 };
 
-/** Тонкий разделитель между панелями — перетаскивается мышью, аналог GridSplitter. */
 function ResizeHandle() {
     return (
         <PanelResizeHandle className="group relative w-[1px] shrink-0 bg-[#2c2c32] outline-none">
@@ -39,9 +39,13 @@ function ResizeHandle() {
     );
 }
 
+function flattenItems(nodes: ExampleTreeNode[]): { id: string; title: string; method: string }[] {
+    return nodes.flatMap((n) => [...n.items, ...flattenItems(n.children)]);
+}
+
 export function App() {
     const [connection, setConnection] = useState<ConnectionSettings>(DEFAULT_CONNECTION);
-    const [groups, setGroups] = useState<ExampleGroupView[]>([]);
+    const [groups, setGroups] = useState<ExampleTreeNode[]>([]);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [source, setSource] = useState("");
     const [response, setResponse] = useState("");
@@ -67,9 +71,10 @@ export function App() {
     useEffect(() => {
         fetch("/api/examples")
             .then((r) => r.json())
-            .then((data: ExampleGroupView[]) => {
+            .then((data: ExampleTreeNode[]) => {
                 setGroups(data);
-                if (data[0]?.items[0]) setSelectedId(data[0].items[0].id);
+                const first = flattenItems(data)[0];
+                if (first) setSelectedId(first.id);
             })
             .catch((err) => setResponse(String(err)));
     }, []);
@@ -78,7 +83,7 @@ export function App() {
         if (!selectedId) return;
         setResponse("");
         setStatus("idle");
-        const item = groups.flatMap((g) => g.items).find((i) => i.id === selectedId);
+        const item = flattenItems(groups).find((i) => i.id === selectedId);
         setStatusText(item?.title ?? "Выберите запрос");
         fetch(`/api/source?id=${encodeURIComponent(selectedId)}`)
             .then((r) => r.json())
@@ -134,7 +139,6 @@ export function App() {
     return (
         <div className="h-screen bg-[#17171a] text-[#e4e4e7]">
             <PanelGroup direction="horizontal" autoSaveId="skkm-demo-layout">
-                {/* Левая панель: подключение + коллекция */}
                 <Panel defaultSize={20} minSize={14} maxSize={40}>
                     <div className="flex h-full flex-col overflow-hidden border-r border-[#2c2c32]">
                         <ConnectionPanel value={connection} onChange={setConnection} />
@@ -145,7 +149,6 @@ export function App() {
 
                 <ResizeHandle />
 
-                {/* Правая часть: строка статуса + два растягиваемых столбца */}
                 <Panel minSize={30}>
                     <div className="flex h-full min-w-0 flex-col">
                         <div className="flex items-center gap-3 border-b border-[#2c2c32] px-4 py-2.5">

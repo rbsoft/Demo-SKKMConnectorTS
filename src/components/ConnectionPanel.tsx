@@ -12,6 +12,7 @@ const FIELDS: {
     { key: "token", placeholder: "Токен (api_key)" },
     { key: "device", placeholder: "Имя ККМ, напр. Emu" },
     { key: "cashier", placeholder: "Кассир, напр. Иванов А.И." },
+    { key: "cashierVatin", placeholder: "ИНН кассира, напр. 500100732259" },
     { key: "documentId", placeholder: "Id документа (Guid)" },
 ];
 

@@ -4,17 +4,27 @@ import { ServerKkm } from "skkmconnectorts";
 import type { Sample } from "./sample";
 import type { ConnectionSettings } from "./connectionSettings";
 
-
 export const GROUP_ORDER = [
+    "Авторизация",
     "Служебные",
-    "Кассовые смены",
-    "Печать чеков",
-    "Корректировки ФФД 1.2",
-    "Корректировки ФФД 1.0.5",
-    "Денежный ящик",
-    "Нефискальные",
-    "Картинки",
-    "Маркировка",
+    "Администрирование|ККТ",
+    "Администрирование|Служба",
+    "Работа с ККМ|Кассовые смены",
+    "Работа с ККМ|Отчеты",
+    "Работа с ККМ|Печать чеков",
+    "Работа с ККМ|Печать чеков|Примеры чеков",
+    "Работа с ККМ|Корректировочные чеки",
+    "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.0.5",
+    "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.2",
+    "Работа с ККМ|Денежный ящик",
+    "Работа с ККМ|Нефискальные чеки",
+    "Работа с ККМ|Нефискальные чеки|Рекламные чеки",
+    "Работа с ККМ|Нефискальные чеки|Работа с картинками",
+    "Работа с ККМ|Очередь",
+    "Работа с ККМ|Работа с маркировкой",
+    "Работа с ККМ|Фискализация",
+    "Работа с ККМ|Шаблоны чека",
+    "Работа с ККМ|Операции",
 ];
 
 export interface ExampleDefinition {
@@ -23,7 +33,7 @@ export interface ExampleDefinition {
     title: string;
     needDevice?: boolean;
     needDocumentId?: boolean;
-    method: "GET" | "POST";
+    method: "GET" | "POST" | "PUT" | "DELETE";
     run: (sample: Sample) => Promise<void>;
 }
 
@@ -69,31 +79,70 @@ export async function findExample(id: string): Promise<ExampleDefinition | undef
     return examples.find((e) => e.id === id);
 }
 
-export interface ExampleGroupView {
+export interface ExampleTreeNode {
     title: string;
-    items: { id: string; title: string; method: "GET" | "POST" }[];
+    items: { id: string; title: string; method: "GET" | "POST" | "PUT" | "DELETE" }[];
+    children: ExampleTreeNode[];
 }
 
-export async function groupedExamples(): Promise<ExampleGroupView[]> {
-   const examples = await loadExamples();
-    const byGroup = new Map<string, ExampleGroupView["items"]>();
-    for (const example of examples) {
-        const list = byGroup.get(example.group) ?? [];
-        list.push({ id: example.id, title: example.title, method: example.method });
-        byGroup.set(example.group, list);
-    }
-    const knownTitles = GROUP_ORDER.filter((g) => byGroup.has(g));
-    const unknownTitles = [...byGroup.keys()].filter((g) => !GROUP_ORDER.includes(g));
-    const orderedTitles = [...knownTitles, ...unknownTitles];
+function orderIndex(path: string): number {
+    const idx = GROUP_ORDER.indexOf(path);
+    return idx < 0 ? GROUP_ORDER.length : idx;
+}
 
-    return orderedTitles.map((title) => ({
-        title,
-        items: (byGroup.get(title) ?? []).sort((a, b) => a.title.localeCompare(b.title, "ru")),
-    }));
+
+export async function groupedExamples(): Promise<ExampleTreeNode[]> {
+    const examples = await loadExamples();
+
+    const nodes = new Map<string, ExampleTreeNode>();
+    const childPaths = new Map<string, Set<string>>();
+    const roots: string[] = [];
+
+    function ensureNode(path: string): ExampleTreeNode {
+        let node = nodes.get(path);
+        if (!node) {
+            const segments = path.split("|");
+            node = { title: segments[segments.length - 1]!, items: [], children: [] };
+            nodes.set(path, node);
+
+            const parentPath = segments.slice(0, -1).join("|");
+            if (parentPath) {
+                ensureNode(parentPath);
+                const set = childPaths.get(parentPath) ?? new Set<string>();
+                set.add(path);
+                childPaths.set(parentPath, set);
+            } else if (!roots.includes(path)) {
+                roots.push(path);
+            }
+        }
+        return node;
+    }
+
+    for (const example of examples) {
+        const node = ensureNode(example.group);
+        node.items.push({ id: example.id, title: example.title, method: example.method });
+    }
+
+    function build(path: string): ExampleTreeNode {
+        const node = nodes.get(path)!;
+        const childList = [...(childPaths.get(path) ?? [])]
+            .sort((a, b) => orderIndex(a) - orderIndex(b) || a.localeCompare(b, "ru"))
+            .map((childPath) => build(childPath));
+        return {
+            title: node.title,
+            items: [...node.items].sort((a, b) => a.title.localeCompare(b.title, "ru")),
+            children: childList,
+        };
+    }
+
+    return roots
+        .sort((a, b) => orderIndex(a) - orderIndex(b) || a.localeCompare(b, "ru"))
+        .map((path) => build(path));
 }
 
 
 declare global {
+    // eslint-disable-next-line no-var
     var __skkmSession: ServerKkm | undefined;
 }
 
@@ -114,6 +163,7 @@ export function applyConnection(connection: ConnectionSettings): Sample {
         kkm: session,
         deviceName: connection.device.trim(),
         cashierName: connection.cashier.trim(),
+        cashierVatin: connection.cashierVatin.trim(),
         documentId: connection.documentId.trim(),
     };
 }

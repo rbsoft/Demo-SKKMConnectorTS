@@ -3,9 +3,9 @@ import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 import { daysAgoIso, todayIso } from "../dates";
 
-const GROUP = "Кассовые смены";
+const SHIFT_GROUP = "Работа с ККМ|Кассовые смены";
+const REPORTS_GROUP = "Работа с ККМ|Отчеты";
 
-/** Группа "Кассовые смены"*/
 class ShiftExamples {
     async openShift({ kkm, deviceName, cashierName }: Sample) {
         kkm.DeviceName = deviceName;
@@ -74,11 +74,6 @@ class ShiftExamples {
         await kkm.GetReportXList();
     }
 
-    async overAll({ kkm, deviceName }: Sample) {
-        kkm.DeviceName = deviceName;
-        await kkm.GetOverAll();
-    }
-
     async shiftList({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
         kkm.ShiftsFrom = daysAgoIso(7);
@@ -86,27 +81,74 @@ class ShiftExamples {
         await kkm.GetShiftList();
     }
 
-    async totals({ kkm, deviceName }: Sample) {
+    async openShiftAsync({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
         kkm.DeviceName = deviceName;
-        await kkm.GetTotals();
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        await kkm.OpenShiftAsync();
+    }
+
+    async closeShiftAsync({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        await kkm.CloseShiftAsync();
+    }
+
+    async reportXAsync({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        await kkm.ReportXAsync();
+    }
+
+    async reportSettlementAsync({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+        await kkm.ReportSettlementAsync();
+    }
+
+    async getReportZ({ kkm, deviceName, documentId }: Sample) {
+        kkm.DeviceName = deviceName;
+        kkm.DocumentId = documentId;
+        await kkm.GetReportZ();
+    }
+
+    async getReportX({ kkm, deviceName, documentId }: Sample) {
+        kkm.DeviceName = deviceName;
+        kkm.DocumentId = documentId;
+        await kkm.GetReportX();
     }
 }
 
 const examples = new ShiftExamples();
 
 const definitions: ExampleDefinition[] = [
-    { id: "openShift", group: GROUP, title: "Открыть смену", method: "POST", run: (s) => examples.openShift(s) },
-    { id: "closeShift", group: GROUP, title: "Закрыть смену", method: "POST", run: (s) => examples.closeShift(s) },
-    { id: "reportX", group: GROUP, title: "X-отчёт", method: "POST", run: (s) => examples.reportX(s) },
-    { id: "reportSettlement", group: GROUP, title: "Отчёт расчётов", method: "POST", run: (s) => examples.reportSettlement(s) },
-    { id: "getOpenShift", group: GROUP, title: "Открытие смены по id", needDocumentId: true, method: "GET", run: (s) => examples.getOpenShift(s) },
-    { id: "getOpenShiftList", group: GROUP, title: "Список открытий смен", method: "GET", run: (s) => examples.getOpenShiftList(s) },
-    { id: "getReportSettlement", group: GROUP, title: "Отчёт расчётов по id", needDocumentId: true, method: "GET", run: (s) => examples.getReportSettlement(s) },
-    { id: "getReportSettlementList", group: GROUP, title: "Список отчётов расчётов", method: "GET", run: (s) => examples.getReportSettlementList(s) },
-    { id: "getReportXList", group: GROUP, title: "Список X-отчётов", method: "GET", run: (s) => examples.getReportXList(s) },
-    { id: "overAll", group: GROUP, title: "Общие счётчики", method: "GET", run: (s) => examples.overAll(s) },
-    { id: "shiftList", group: GROUP, title: "Список смен", method: "GET", run: (s) => examples.shiftList(s) },
-    { id: "totals", group: GROUP, title: "Итоги смены", method: "GET", run: (s) => examples.totals(s) },
+    { id: "openShift", group: SHIFT_GROUP, title: "Открыть смену", method: "POST", run: (s) => examples.openShift(s) },
+    { id: "closeShift", group: SHIFT_GROUP, title: "Закрыть смену", method: "POST", run: (s) => examples.closeShift(s) },
+    { id: "reportX", group: SHIFT_GROUP, title: "X-отчёт", method: "POST", run: (s) => examples.reportX(s) },
+    { id: "getOpenShift", group: SHIFT_GROUP, title: "Результат открытия смены", needDocumentId: true, method: "GET", run: (s) => examples.getOpenShift(s) },
+    { id: "getOpenShiftList", group: SHIFT_GROUP, title: "Список открытий смен", method: "GET", run: (s) => examples.getOpenShiftList(s) },
+    { id: "getReportXList", group: SHIFT_GROUP, title: "Список X-отчётов", method: "GET", run: (s) => examples.getReportXList(s) },
+    { id: "shiftList", group: SHIFT_GROUP, title: "Список закрытий смен", method: "GET", run: (s) => examples.shiftList(s) },
+    { id: "openShiftAsync", group: SHIFT_GROUP, title: "Открыть смену (async)", method: "POST", run: (s) => examples.openShiftAsync(s) },
+    { id: "closeShiftAsync", group: SHIFT_GROUP, title: "Асинхронное закрытие смены", method: "POST", run: (s) => examples.closeShiftAsync(s) },
+    { id: "reportXAsync", group: SHIFT_GROUP, title: "Асинхронное получение X-отчёта", method: "POST", run: (s) => examples.reportXAsync(s) },
+    { id: "getReportZ", group: SHIFT_GROUP, title: "Результат закрытия смены", needDocumentId: true, method: "GET", run: (s) => examples.getReportZ(s) },
+    { id: "getReportX", group: SHIFT_GROUP, title: "Результат X-отчёта", needDocumentId: true, method: "GET", run: (s) => examples.getReportX(s) },
+    { id: "reportSettlement", group: REPORTS_GROUP, title: "Отчёт расчётов", method: "POST", run: (s) => examples.reportSettlement(s) },
+    { id: "reportSettlementAsync", group: REPORTS_GROUP, title: "Асинхронный отчёт о расчётах", method: "POST", run: (s) => examples.reportSettlementAsync(s) },
+    { id: "getReportSettlement", group: REPORTS_GROUP, title: "Отчёт расчётов по id", needDocumentId: true, method: "GET", run: (s) => examples.getReportSettlement(s) },
+    { id: "getReportSettlementList", group: REPORTS_GROUP, title: "Список отчётов расчётов", method: "GET", run: (s) => examples.getReportSettlementList(s) },
 ];
 
 export default definitions;

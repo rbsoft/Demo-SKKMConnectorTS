@@ -13,6 +13,9 @@ export interface Sample {
     /** Имя кассира из панели подключения. */
     cashierName: string;
 
+    /** ИНН кассира из панели подключения. */
+    cashierVatin: string;
+
     /** Id документа для GET по id. */
     documentId: string;
 }

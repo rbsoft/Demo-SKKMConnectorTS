@@ -2,11 +2,8 @@ import { Cashier } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
-/**
- * Группа "Картинки" 
- */
+/** Группа "Картинки" */
 class PictureExamples {
-
     private tinyBmp(): string {
         const bytes = [
             0x42, 0x4d, 0x3a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00, 0x28,
@@ -33,26 +30,29 @@ class PictureExamples {
         kkm.DeviceName = deviceName;
         await kkm.GetPictureList();
     }
+
+    async getPicture({ kkm, deviceName }: Sample) {
+        kkm.DeviceName = deviceName;
+        kkm.PictureId = "demo.bmp";
+        await kkm.GetPicture();
+    }
+
+    async deletePicture({ kkm, deviceName }: Sample) {
+        kkm.DeviceName = deviceName;
+        kkm.PictureId = "demo.bmp";
+        await kkm.DeletePicture();
+    }
 }
 
 const examples = new PictureExamples();
-const GROUP = "Картинки";
+
+const GROUP = "Работа с ККМ|Нефискальные чеки|Работа с картинками";
 
 const definitions: ExampleDefinition[] = [
-    {
-        id: "sendPicture",
-        group: GROUP,
-        title: "Загрузить картинку",
-        method: "POST",
-        run: (s) => examples.sendPicture(s),
-    },
-    {
-        id: "pictureList",
-        group: GROUP,
-        title: "Список картинок",
-        method: "GET",
-        run: (s) => examples.pictureList(s),
-    },
+    { id: "sendPicture", group: GROUP, title: "Загрузить картинку", method: "POST", run: (s) => examples.sendPicture(s) },
+    { id: "pictureList", group: GROUP, title: "Список картинок", method: "GET", run: (s) => examples.pictureList(s) },
+    { id: "getPicture", group: GROUP, title: "Получение изображения", method: "GET", run: (s) => examples.getPicture(s) },
+    { id: "deletePicture", group: GROUP, title: "Удаление изображения", method: "DELETE", run: (s) => examples.deletePicture(s) },
 ];
 
 export default definitions;

@@ -1,10 +1,11 @@
-/** Настройки подключения — вводятся в панели слева.*/
+/** Настройки подключения — вводятся в панели слева. */
 export interface ConnectionSettings {
     host: string;
     port: number;
     token: string;
     device: string;
     cashier: string;
+    cashierVatin: string;
     documentId: string;
 }
 
@@ -14,9 +15,9 @@ export const CONNECTION_HINTS = {
     token: "api_key",
     device: "Emu",
     cashier: "Иванов А.И.",
+    cashierVatin: "500100732259",
 } as const;
 
-/** Проверка перед выполнением запроса — аналог ConnectionSettings.TryRead*/
 export function validateConnection(
     connection: ConnectionSettings,
     needDevice: boolean,

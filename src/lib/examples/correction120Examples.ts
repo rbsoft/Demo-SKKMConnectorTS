@@ -74,7 +74,7 @@ class Correction120Examples {
 }
 
 const examples = new Correction120Examples();
-const GROUP = "Корректировки ФФД 1.2";
+const GROUP = "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.2";
 
 const definitions: ExampleDefinition[] = [
     {
