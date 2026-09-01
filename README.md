@@ -1,36 +1,182 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Демо приложение коннектора для Сервера ККМ (TS)
+ 
+Веб-приложение (Next.js), которое показывает возможности библиотеки
+[`skkmconnectorts`](https://github.com/sodiUmU/SKKMConnector) вживую:
+для каждого метода коннектора есть готовый пример — его **исходный код** видно на
+экране, а **ответ сервера** приходит после нажатия «Выполнить».
+ 
+По сути это интерактивный справочник: слева — дерево примеров по группам API,
+справа — что именно отправляем в коннектор и что получаем от Сервера ККМ. 
+ 
+---
+ 
+## Содержание
+ 
+- [Что показывает](#что-показывает)
+- [Требования](#требования)
+- [Запуск](#запуск)
+- [Настройка подключения](#настройка-подключения)
+- [Как устроены примеры](#как-устроены-примеры)
+- [Добавить свой пример](#добавить-свой-пример)
+- [Стек](#стек)
+- [Лицензия](#лицензия)
+---
+ 
+## Что показывает
+ 
+- **Все группы REST API** — примеры разложены по дереву, повторяющему структуру
+  Сервера ККМ: авторизация, администрирование (ККТ, служба), кассовые смены, отчёты,
+  печать чеков, коррекции (ФФД 1.2 и 1.0.5), возвраты, наличные, нефискальные чеки
+  (слипы, картинки, рекламные), маркировка, фискализация, очередь, шаблоны, операции.
+- **Код запроса** — в панели «Запрос» показан реальный TypeScript-код примера: как
+  заполняются свойства `ServerKkm` и какой метод вызывается (с подсветкой синтаксиса).
+- **Ответ сервера** — в панели «Ответ» выводится результат вызова (JSON/поля).
+- **Живой сервер** — примеры реально обращаются к Серверу ККМ по указанному адресу.
+---
+ 
+## Требования
+ 
+- **Node.js 18+**.
+- Любая ОС — приложение веб-based, ограничения на Windows нет.
+- **Запущенный Сервер ККМ** — адрес и порт службы печати (по умолчанию
+  `localhost:4398`); для примеров подойдёт эмулятор ККТ.
+- **Пакет `skkmconnectorts`** — демо берёт его локально из `vendor/skkmconnectorts`
+  (см. [Запуск](#запуск)).
+---
+ 
+## Запуск
+ 
+Приложение ссылается на локальный пакет `skkmconnectorts` через `file:`-путь
+в `package.json`:
+ 
+```json
+"dependencies": {
+  "skkmconnectorts": "file:vendor/skkmconnectorts/skkmconnectorts-1.0.0.tgz"
+}
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ 
+1. Убедитесь, что `.tgz`-пакет собран (если его ещё нет — соберите коннектор:
+   `npm run build && npm pack` в папке `vendor/skkmconnectorts`, см.
+   [README коннектора](https://github.com/sodiUmU/SKKMConnector/blob/main/README.md)).
+2. Установите зависимости и запустите:
+```bash
+npm install
+npm run dev
+```
+ 
+3. Откройте `http://localhost:3000` в браузере.
+4. Запустите Сервер ККМ, чтобы примерам было к чему обращаться.
+---
+ 
+## Настройка подключения
+ 
+В левой панели задаётся подключение — те же параметры, что у `ServerKkm`.
+Значения по умолчанию (подсказки в полях):
+ 
+| Поле | Пример | Свойство коннектора |
+| --- | --- | --- |
+| Хост | `localhost` | `Host` |
+| Порт | `4398` | `Port` |
+| Токен | `api_key` | `Token` |
+| Устройство | `Emu` | `DeviceName` |
+| Кассир | `Иванов А.И.` | `Cashier.Name` |
+| ИНН кассира | `500100732259` | `Cashier.Vatin` |
+| Id документа | — | `DocumentId` (для GET-по-id) |
+| Период с / по | последние 7 дней | `ShiftsFrom` / `ShiftsTo` (для списков) |
+ 
+Подключение сохраняется в `localStorage` браузера между перезагрузками страницы.
+Токен нужен, только если на сервере выключен анонимный доступ. `Ping` работает
+и без него.
+ 
+---
+ 
+## Как устроены примеры
+ 
+Все примеры лежат в `src/lib/examples/*.ts` — по одному файлу на группу
+API. `src/lib/exampleHost.ts` сканирует
+папку при старте и сам собирает дерево — новый файл подхватывается без
+регистрации где-либо ещё.
+ 
+Каждый файл экспортирует по умолчанию массив описаний примера:
+ 
+```typescript
+// src/lib/examples/checkSamples.ts (фрагмент)
+class CheckSamples {
+    async checkSample01({ kkm, deviceName, cashierName, cashierVatin }: Sample) {
+        kkm.DeviceName = deviceName;
+        kkm.Cashier = { Name: cashierName, Vatin: cashierVatin } as Cashier;
+        kkm.NewRequest();
+        kkm.PaymentType = CheckType.Sale;
+        kkm.TaxVariant = TaxSystem.ЕНВД;
+ 
+        const line = new FiscalLine();
+        line.Name = "Бутылка с водой 1л.";
+        line.PriceWithDiscount = 30;
+        line.Tax = "20";
+        kkm.Positions.push(line);
+ 
+        kkm.Payments.Cash = 30;
+        await kkm.PrintCheck();
+    }
+}
+ 
+const examples = new CheckSamples();
+ 
+export default [
+    {
+        id: "checkSample01",
+        group: "Работа с ККМ|Печать чеков|Примеры чеков",
+        title: "Продажа (базовый чек)",
+        method: "POST",
+        run: (s) => examples.checkSample01(s),
+    },
+    // ...остальные примеры группы
+];
+```
+ 
+- **`group`** — путь в дереве слева (разделитель `|`).
+- **`title`** — название примера в дереве.
+- **`method`** — `GET`/`POST`/`PUT`/`DELETE`, определяет цвет метки в дереве.
+- **`run`** — заполняет свойства `ServerKkm` (`kkm`) и вызывает метод коннектора;
+  подключение подставляется из панели настроек через объект `Sample`.
+Исходный текст метода `run` (точнее, окружающий его файл) отображается в
+панели «Запрос» через API-роут `/api/source`; результат вызова — в панели
+«Ответ» через `/api/run`.
+ 
+---
+ 
+## Добавить свой пример
+ 
+**В существующую группу** — допишите метод в класс подходящего файла
+(`src/lib/examples/<группа>Examples.ts`) и добавьте объект в экспортируемый
+массив: `{ id, group, title, method, run }`.
+ 
+**Новая группа** — создайте новый файл в `src/lib/examples/`, экспортируйте
+по умолчанию массив с одним или несколькими примерами и укажите новый `group`
+(путь через `|`, если нужна вложенность — см. `GROUP_ORDER` в `exampleHost.ts`
+для порядка отображения). Файл подхватится сам, без правок в других местах.
+ 
+Полное описание всех методов, полей и типов — в
+[документации API коннектора](API.md).
+ 
+---
+ 
+## Стек
+ 
+- **Next.js 16** (App Router) — фреймворк, интерфейс и API-роуты (`/api/examples`,
+  `/api/source`, `/api/run`) в одном приложении, без отдельного backend-сервера.
+- **React 19** — компоненты интерфейса.
+- **Tailwind CSS 4** — стили.
+- **react-resizable-panels** — перетаскиваемые панели (дерево / запрос / ответ).
+- **lucide-react** — иконки.
+- **skkmconnectorts** — сам коннектор, подключён локально из `vendor/skkmconnectorts`.
+- **Node.js 18+**.
+---
+ 
+## Лицензия
+ 
+Распространяется свободно по лицензии **MIT** — см.
+[README коннектора](https://github.com/sodiUmU/SKKMConnector/blob/main/README.md).
+ 
+**Разработчик:** Ершов Евгений / RBSoft · [rbsoft.ru](https://rbsoft.ru) ·
+[online@rbsoft.ru](mailto:online@rbsoft.ru)
