@@ -11,7 +11,7 @@ class ShiftExamples {
         kkm.DeviceName = deviceName;
         const cashier = new Cashier();
         cashier.Name = cashierName;
-        cashier.Vatin = "7722345678";
+        cashier.Vatin = "070937320396";
         kkm.Cashier = cashier;
         await kkm.OpenShift();
     }
@@ -20,7 +20,7 @@ class ShiftExamples {
         kkm.DeviceName = deviceName;
         const cashier = new Cashier();
         cashier.Name = cashierName;
-        cashier.Vatin = "7722345678";
+        cashier.Vatin = "070937320396";
         kkm.Cashier = cashier;
         await kkm.CloseShift();
     }

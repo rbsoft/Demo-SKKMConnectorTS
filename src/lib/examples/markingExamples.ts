@@ -1,3 +1,4 @@
+import { KmConfirmationType, MarkingPlannedStatus } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -16,7 +17,7 @@ class MarkingExamples {
     async requestKm({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
         kkm.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
-        kkm.PlannedStatus = 1;
+        kkm.PlannedStatus = MarkingPlannedStatus.Sold;
         kkm.MarkingQuantity = 1;
         kkm.WaitForResult = true;
         await kkm.RequestKM();
@@ -30,7 +31,7 @@ class MarkingExamples {
     async confirmKm({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
         kkm.RequestKmGuid = "guid-из-проверки-КМ";
-        kkm.ConfirmationType = 0;
+        kkm.ConfirmationType = KmConfirmationType.Included;
         await kkm.ConfirmKM();
     }
 

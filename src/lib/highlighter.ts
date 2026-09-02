@@ -1,9 +1,15 @@
 /** Подсветки TS-кода без внешних зависимостей.*/
+import methodDocs from "./docs/methodDocs.json";
+import typeDocs from "./docs/typeDocs.json";
+
+/** Подсветки TS-кода без внешних зависимостей.*/
 export type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "plain";
 
 export interface HighlightToken {
     text: string;
     kind: TokenKind;
+    /** Описание метода/типа из JSDoc коннектора (или из самого примера). */
+    doc?: string;
 }
 
 const KEYWORDS = new Set([
@@ -24,8 +30,18 @@ const TYPES = new Set([
     "CheckType", "TaxSystem", "Cashier", "Customer",
 ]);
 
+const METHOD_DOCS: Record<string, string> = methodDocs;
+const TYPE_DOCS: Record<string, string> = typeDocs;
+
 const TOKEN_RE =
     /(\/\/.*$)|(`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_$][A-Za-z0-9_$]*\b)/gm;
+
+/** true, если следующий не-пробельный символ после позиции end — открывающая скобка вызова. */
+function isFollowedByCall(code: string, end: number): boolean {
+    let i = end;
+    while (i < code.length && /\s/.test(code[i]!)) i++;
+    return code[i] === "(";
+}
 
 export function highlightTs(code: string): HighlightToken[] {
     const tokens: HighlightToken[] = [];
@@ -50,13 +66,20 @@ export function highlightTs(code: string): HighlightToken[] {
             tokens.push({ text: num, kind: "number" });
             previousWasNew = false;
         } else if (ident) {
-            if (KEYWORDS.has(ident)) {
-                tokens.push({ text: ident, kind: "keyword" });
-            } else if (TYPES.has(ident) || previousWasNew || /^[A-Z]/.test(ident)) {
-                tokens.push({ text: ident, kind: "type" });
-            } else {
-                tokens.push({ text: ident, kind: "plain" });
+            const isType = TYPES.has(ident) || previousWasNew || /^[A-Z]/.test(ident);
+            const kind: TokenKind = KEYWORDS.has(ident) ? "keyword" : isType ? "type" : "plain";
+
+            let doc: string | undefined;
+            if (kind !== "keyword") {
+                if (isFollowedByCall(code, match.index + full.length)) {
+                    doc = METHOD_DOCS[ident];
+                }
+                if (!doc && isType) {
+                    doc = TYPE_DOCS[ident];
+                }
             }
+
+            tokens.push({ text: ident, kind, ...(doc ? { doc } : {}) });
             previousWasNew = ident === "new";
         } else {
             tokens.push({ text: full, kind: "plain" });

@@ -1,4 +1,4 @@
-import { Cashier } from "skkmconnectorts";
+import { Cashier, PictureAlignment } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -21,7 +21,7 @@ class PictureExamples {
         cashier.Vatin = "7722345678";
         kkm.Cashier = cashier;
         kkm.PictureName = "demo.bmp";
-        kkm.PictureAlignment = 2;
+        kkm.PictureAlignment = PictureAlignment.Center;
         kkm.PictureBase64 = this.tinyBmp();
         await kkm.SendPicture();
     }

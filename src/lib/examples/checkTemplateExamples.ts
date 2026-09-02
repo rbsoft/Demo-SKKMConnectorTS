@@ -3,6 +3,10 @@ import {
     CheckTemplateDocument,
     Payments,
     FiscalLine,
+    CheckType,
+    TaxSystem,
+    SignMethodCalculation,
+    SignCalculationObject,
 } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
@@ -17,8 +21,8 @@ class CheckTemplateExamples {
         const payments = new Payments();
         payments.Cash = 101;
         const document = new CheckTemplateDocument();
-        document.PaymentType = 1;
-        document.TaxVariant = 0;
+        document.PaymentType = CheckType.Sale;
+        document.TaxVariant = TaxSystem.ОСН;
         document.Payments = payments;
 
         const params = new CheckTemplateParameters();
@@ -32,8 +36,8 @@ class CheckTemplateExamples {
         line.Price = 101;
         line.Sum = 101;
         line.Tax = "0";
-        line.SignMethodCalculation = 4;
-        line.SignCalculationObject = 33;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line.SignCalculationObject = SignCalculationObject.ТМ;
         kkm.Positions.push(line);
 
         await kkm.AddCheckTemplate();
@@ -46,8 +50,8 @@ class CheckTemplateExamples {
         const payments = new Payments();
         payments.Cash = 12;
         const document = new CheckTemplateDocument();
-        document.PaymentType = 1;
-        document.TaxVariant = 0;
+        document.PaymentType = CheckType.Sale;
+        document.TaxVariant = TaxSystem.ОСН;
         document.Payments = payments;
 
         const params = new CheckTemplateParameters();
@@ -61,8 +65,8 @@ class CheckTemplateExamples {
         line.Price = 12;
         line.Sum = 12;
         line.Tax = "0";
-        line.SignMethodCalculation = 4;
-        line.SignCalculationObject = 33;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line.SignCalculationObject = SignCalculationObject.ТМ;
         kkm.Positions.push(line);
 
         await kkm.UpdateCheckTemplate();

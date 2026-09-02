@@ -5,6 +5,7 @@ import {
     SeparatorLine,
     PrintFormBarcode,
     Picture,
+    PictureAlignment,
 } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
@@ -66,7 +67,7 @@ class TemplateExamples {
         pictureLine.Scale = 100;
         const picture = new Picture();
         picture.PictureBase64 = SAMPLE_PICTURE_BASE64;
-        picture.Alignment = 2;
+        picture.Alignment = PictureAlignment.Center;
         picture.Width = 200;
         picture.Height = 80;
         pictureLine.Picture = picture;

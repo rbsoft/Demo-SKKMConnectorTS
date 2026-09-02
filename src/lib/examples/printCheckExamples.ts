@@ -1,4 +1,4 @@
-import { Cashier, FiscalLine, Customer, Payments } from "skkmconnectorts";
+import { Cashier, FiscalLine, Customer, Payments, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -7,7 +7,7 @@ class PrintCheckExamples {
         kkm.DeviceName = deviceName;
         const cashier = new Cashier();
         cashier.Name = cashierName;
-        cashier.Vatin = "7722345678";
+        cashier.Vatin = "070937320396";
         kkm.Cashier = cashier;
         kkm.NewRequest();
 
@@ -66,8 +66,8 @@ class PrintCheckExamples {
         cashier.Vatin = cashierVatin;
         kkm.Cashier = cashier;
         kkm.NewRequest();
-        kkm.PaymentType = 1;
-        kkm.TaxVariant = 3;
+        kkm.PaymentType = CheckType.Sale;
+        kkm.TaxVariant = TaxSystem.ЕНВД;
         kkm.Electronically = false;
 
         const customer = new Customer();
@@ -93,8 +93,8 @@ class PrintCheckExamples {
         line1.Department = 1;
         line1.Tax = "0";
         line1.TaxSum = 0;
-        line1.SignMethodCalculation = 4;
-        line1.SignCalculationObject = 4;
+        line1.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line1.SignCalculationObject = SignCalculationObject.Service;
         line1.MeasurementUnit = "0";
         kkm.Positions.push(line1);
 
@@ -107,10 +107,10 @@ class PrintCheckExamples {
         line2.Department = 1;
         line2.Tax = "20";
         line2.TaxSum = 5;
-        line2.SignMethodCalculation = 4;
-        line2.SignCalculationObject = 1;
+        line2.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line2.SignCalculationObject = SignCalculationObject.Goods;
         line2.MeasurementUnit = "11";
-        line2.MeasureOfQuantity = 0;
+        line2.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line2);
 
         await kkm.PrintCheckAsync();

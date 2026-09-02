@@ -1,4 +1,4 @@
-import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute } from "skkmconnectorts";
+import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity, AgentType, CheckTimeZone, PictureAlignment } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -11,7 +11,7 @@ class CheckSamples {
         kkm.DeviceName = deviceName;
         const cashier = new Cashier();
         cashier.Name = cashierName;
-        cashier.Vatin = "7722345678";
+        cashier.Vatin = "070937320396";
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.PaymentType = paymentType;
@@ -34,9 +34,9 @@ class CheckSamples {
         line.Sum = price;
         line.Tax = "none";
         line.TaxSum = 0;
-        line.SignMethodCalculation = 4;
-        line.SignCalculationObject = 1;
-        line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line.SignCalculationObject = SignCalculationObject.Goods;
+        line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         return line;
     }
 
@@ -61,8 +61,8 @@ class CheckSamples {
         line.Name = "Бутылка с водой 1л.";
         line.Quantity = 1; line.Price = 30; line.Sum = 30; line.DiscountSum = 0;
         line.Department = 1; line.Tax = "20"; line.TaxSum = 5;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1;
-        line.MeasurementUnit = "11"; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods;
+        line.MeasurementUnit = "11"; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 30; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -78,12 +78,12 @@ class CheckSamples {
         const line1 = new FiscalLine();
         line1.Name = "Бутылка с водой 1л."; line1.Quantity = 1; line1.Price = 10; line1.Sum = 10;
         line1.Department = 0; line1.Tax = "20"; line1.TaxSum = 0;
-        line1.SignMethodCalculation = 4; line1.SignCalculationObject = 2; line1.ExciseAmount = 1;
+        line1.SignMethodCalculation = SignMethodCalculation.FullPayment; line1.SignCalculationObject = SignCalculationObject.ExcisableGoods; line1.ExciseAmount = 1;
         kkm.Positions.push(line1);
         const line2 = new FiscalLine();
         line2.Name = "Пиво"; line2.Quantity = 3; line2.Price = 10.5; line2.Sum = 31.5;
         line2.Department = 1; line2.Tax = "20"; line2.TaxSum = 0;
-        line2.SignMethodCalculation = 4; line2.SignCalculationObject = 2;
+        line2.SignMethodCalculation = SignMethodCalculation.FullPayment; line2.SignCalculationObject = SignCalculationObject.ExcisableGoods;
         kkm.Positions.push(line2);
         const payments = new Payments(); payments.Cash = 100.01; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -94,12 +94,12 @@ class CheckSamples {
     async checkSample03(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        kkm.TimeZone = 9;
+        kkm.TimeZone = CheckTimeZone.MskPlus7;
         kkm.Customer = this.customerRogaIKopyta();
         const line = new FiscalLine();
         line.Name = "Бутылка с водой 1л."; line.Quantity = 2; line.Price = 50; line.Sum = 100;
         line.Department = 0; line.Tax = "20"; line.TaxSum = 0;
-        line.SignMethodCalculation = 3; line.SignCalculationObject = 10; line.MeasurementUnit = "50";
+        line.SignMethodCalculation = SignMethodCalculation.Advance; line.SignCalculationObject = SignCalculationObject.Advance; line.MeasurementUnit = "50";
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 50; payments.ElectronicPayment = 90; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -198,7 +198,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = name; line.Quantity = 1; line.Price = 100; line.Sum = 100;
             line.Tax = tax; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = taxes.length * 100; kkm.Payments = payments;
@@ -210,7 +210,7 @@ class CheckSamples {
         this.base(sample, 1, 0);
         const { kkm } = sample;
         const line = this.waterLine(120);
-        line.Name = "Вода 1л."; line.SignSubjectCalculationAgent = 6;
+        line.Name = "Вода 1л."; line.SignSubjectCalculationAgent = AgentType.Agent;
         const agent = new Agent();
         agent.PayingAgentOperation = "Приём платежей";
         agent.PayingAgentPhone = ["+79001234567"];
@@ -296,7 +296,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Бутылка с водой 1л."; line.Quantity = 1.234; line.Price = 750; line.Sum = 750;
         line.Department = 2; line.Tax = "20"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasurementUnit = "0";
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasurementUnit = "0";
         const marking = new Marking(); marking.GS1M = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
         line.GoodCodeData = marking;
         const fractional = new FractionalQuantity(); fractional.Numerator = 1; fractional.Denominator = 208;
@@ -314,7 +314,7 @@ class CheckSamples {
     async checkSample22(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        kkm.AgentSign = 2;
+        kkm.AgentSign = AgentType.PaymentAgent;
         const agent = new Agent();
         agent.PayingAgentOperation = "Приём платежей";
         agent.PayingAgentPhone = ["+79001234567"];
@@ -326,8 +326,8 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Услуга"; line.Quantity = 1; line.Price = 90; line.Sum = 90;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 4; line.MeasureOfQuantity = 0;
-        line.SignSubjectCalculationAgent = 2;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Service ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        line.SignSubjectCalculationAgent = AgentType.PaymentAgent;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 90; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -398,7 +398,7 @@ class CheckSamples {
             line.Name = names[i % names.length]!;
             line.Quantity = 1; line.Price = 1; line.Sum = 1;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
@@ -413,7 +413,7 @@ class CheckSamples {
         line.Name = "Сигареты"; line.ProductCode = "2402 20 900 0";
         line.Quantity = 2; line.Price = 50; line.Sum = 90; line.DiscountSum = 10;
         line.Department = 1; line.Tax = "20"; line.TaxSum = 15;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 2; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ExcisableGoods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.ExciseAmount = 5.5; line.CountryOfOrigin = "643";
         line.CustomsDeclaration = "10009100/220211/0001122"; line.AdditionalAttribute = "Доп. реквизит";
         kkm.Positions.push(line);
@@ -428,7 +428,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 7; line.Price = 1.43; line.Sum = 10.0;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 10.0; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -441,7 +441,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 0.001; line.Price = 100; line.Sum = 0.1;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 0.1; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -454,7 +454,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 1.5; line.Price = 0.67; line.Sum = 1.01;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 1.01; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -467,7 +467,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 3; line.Price = 3.33; line.Sum = 10.0;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 10.0; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -482,7 +482,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = name; line.Quantity = 1; line.Price = 1; line.Sum = 1;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = code; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = code; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = objects.length; kkm.Payments = payments;
@@ -503,7 +503,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = name; line.Quantity = 1; line.Price = 10; line.Sum = 10;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = code; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = code; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = methods.length * 10; kkm.Payments = payments;
@@ -519,7 +519,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = name; line.Quantity = 1; line.Price = 1; line.Sum = 1;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = code;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = code;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = measures.length; kkm.Payments = payments;
@@ -545,7 +545,7 @@ class CheckSamples {
     async checkSample39(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        kkm.TimeZone = 2; kkm.Electronically = true; kkm.OperationOnline = true;
+        kkm.TimeZone = CheckTimeZone.Msk; kkm.Electronically = true; kkm.OperationOnline = true;
         kkm.SenderEmail = "ivanov@mail.ru"; kkm.SaleAddress = "г. Москва, ул. Ленина, д. 1";
         kkm.SaleLocation = "https://shop.ru"; kkm.AdditionalAttribute = "6702704322";
         kkm.TextBefore = "Текст до товаров"; kkm.TextAfter = "Текст после товаров";
@@ -568,7 +568,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Услуга"; line.Quantity = 1; line.Price = 250; line.Sum = 250;
         line.Tax = "20"; line.TaxSum = 41.67;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 4; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Service; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 250; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -582,7 +582,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 1; line.Price = 10; line.Sum = 10;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasurementUnit = "шт";
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasurementUnit = "шт";
         kkm.Positions.push(line);
         const barcodes: { type: string; code: string }[] = [{ type: "QR", code: "https://shop.ru/check" }, { type: "EAN13", code: "4601234567893" }, { type: "EAN8", code: "96385074" }, { type: "CODE128", code: "ABC-12345" }, { type: "CODE39", code: "CODE39-TEST" }, { type: "CODE93", code: "CODE93" }, { type: "PDF417", code: "pdf417-payload" }, { type: "UPCA", code: "012345678905" }, { type: "UPCE", code: "04252614" }, { type: "ITF", code: "1234567890" }, { type: "CODABAR", code: "A123456A" }, { type: "CODE32", code: "01234567" }];
         for (const { type, code } of barcodes) {
@@ -617,7 +617,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 1; line.Price = 50; line.Sum = 50;
         line.Tax = "20"; line.TaxSum = 8.33;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
 
         const thanks = new TextLine(); thanks.Text = "Спасибо за покупку"; thanks.Font = "Small"; thanks.Alignment = "center";
@@ -631,7 +631,7 @@ class CheckSamples {
 
         const picture = new PictureLine();
         picture.Value = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-        picture.Alignment = 2; picture.Width = 1; picture.Height = 1;
+        picture.Alignment = PictureAlignment.Center; picture.Width = 1; picture.Height = 1;
         kkm.Positions.push(picture);
 
         for (const style of [LineStyle.Bold, LineStyle.Dashed, LineStyle.Dotted, LineStyle.Double]) {
@@ -652,7 +652,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 0; line.Price = 100; line.Sum = 100;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -666,7 +666,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 1; line.Price = 101; line.Sum = 101;
         line.Tax = "0"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 101; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -698,7 +698,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = name; line.Quantity = qty; line.Price = price; line.Sum = sum;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
         const payments = new Payments(); payments.Cash = 1.19; kkm.Payments = payments;
@@ -741,7 +741,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Сигареты"; line.Quantity = 1; line.Price = 200; line.Sum = 200;
         line.Tax = "20"; line.TaxSum = 33.33;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 2; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ExcisableGoods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.ExciseAmount = 48.5;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 200; kkm.Payments = payments;
@@ -755,7 +755,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Товар импортный"; line.Quantity = 1; line.Price = 100; line.Sum = 100;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.CountryOfOrigin = "276"; line.CustomsDeclaration = "10009100/140923/0001122";
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
@@ -769,7 +769,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Товар импортный"; line.Quantity = 1; line.Price = 100; line.Sum = 100;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.CountryOfOrigin = "276";
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
@@ -783,7 +783,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 2; line.Price = 50; line.Sum = 90; line.DiscountSum = 10;
         line.Department = 3; line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 90; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -796,7 +796,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Вода 1л."; line.Quantity = 1; line.Price = 100; line.Sum = 100;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 5; line.SignCalculationObject = 1; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.PartialPaymentAndCredit; line.SignCalculationObject = SignCalculationObject.Goods; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 40; payments.Credit = 60; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -818,8 +818,8 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Сыр"; line.Quantity = 0.353; line.Price = 200; line.Sum = 70.6;
         line.Tax = "10"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33;
-        line.MeasurementUnit = "11"; line.MeasureOfQuantity = 11;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; 
+        line.MeasurementUnit = "11"; line.MeasureOfQuantity = MeasureOfQuantity.Kilogram;
         const marking = new Marking(); marking.MarkingCode = "MDEwNDYwMjIyMDAwNjU0OTIxNW9wRmNtSx05M2RHVno=";
         line.GoodCodeData = marking;
         kkm.Positions.push(line);
@@ -834,7 +834,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 80; line.Sum = 80;
         line.Tax = "20"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const marking = new Marking(); marking.MarkingCode = "MDEwNDYyOTMwODg3NzA0NDIxRHprY1l0Mh04MDA1MDkwMDAwHTkzZEdWeg==";
         line.GoodCodeData = marking;
         const fractional = new FractionalQuantity(); fractional.Numerator = 1; fractional.Denominator = 2;
@@ -852,8 +852,8 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = "Сыр"; line.Quantity = qty; line.Price = 300; line.Sum = sum;
             line.Tax = "10"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 33;
-            line.MeasurementUnit = "11"; line.MeasureOfQuantity = 11;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasurementUnit = "11"; line.MeasureOfQuantity = MeasureOfQuantity.Kilogram;
             const marking = new Marking(); marking.MarkingCode = "MDEwNDYwMjIyMDAwNjU0OTIxNW9wRmNtSx05M2RHVno=";
             line.GoodCodeData = marking;
             kkm.Positions.push(line);
@@ -869,7 +869,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 101; line.Sum = 101;
         line.Tax = "0"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const marking = new Marking(); marking.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
         line.GoodCodeData = marking;
         const industry = new Industry();
@@ -888,7 +888,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 55; line.Sum = 55;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 55; kkm.Payments = payments;
@@ -903,7 +903,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 1; line.Sum = 1;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             const marking = new Marking(); marking.MarkingCode = this.fakeMarkingCode(i);
             line.GoodCodeData = marking;
             kkm.Positions.push(line);
@@ -920,7 +920,7 @@ class CheckSamples {
             const line = new FiscalLine();
             line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 1; line.Sum = 1;
             line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             const marking = new Marking(); marking.MarkingCode = this.fakeMarkingCode(i);
             line.GoodCodeData = marking;
             kkm.Positions.push(line);
@@ -936,7 +936,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 40; line.Sum = 40;
         line.Tax = "none"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const marking = new Marking();
         marking.Gtin = "04670540176099"; marking.StampType = "05";
         marking.Stamp = "RU-ABC/1234567890123456"; marking.SerialNumber = "5kX9mP2vQ7nR";
@@ -953,7 +953,7 @@ class CheckSamples {
     async checkSample64(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        kkm.TimeZone = 7; kkm.Electronically = true; kkm.OperationOnline = true;
+        kkm.TimeZone = CheckTimeZone.MskPlus5; kkm.Electronically = true; kkm.OperationOnline = true;
         kkm.SenderEmail = "ivanov@mail.ru"; kkm.SaleAddress = "г. Москва, ул. Ленина, д. 1";
         kkm.SaleLocation = "https://shop.ru"; kkm.AdditionalAttribute = "fp-src";
         kkm.TextBefore = "before"; kkm.TextAfter = "after";
@@ -980,9 +980,9 @@ class CheckSamples {
         const cheese = new FiscalLine();
         cheese.Name = "Сыр"; cheese.Quantity = 0.5; cheese.Price = 200; cheese.Sum = 100;
         cheese.Tax = "10"; cheese.TaxSum = 9.09;
-        cheese.SignMethodCalculation = 4; cheese.SignCalculationObject = 33;
-        cheese.MeasurementUnit = "11"; cheese.MeasureOfQuantity = 11;
-        cheese.SignSubjectCalculationAgent = 6;
+        cheese.SignMethodCalculation = SignMethodCalculation.FullPayment; cheese.SignCalculationObject = SignCalculationObject.ТМ;
+        cheese.MeasurementUnit = "11"; cheese.MeasureOfQuantity = MeasureOfQuantity.Kilogram;
+        cheese.SignSubjectCalculationAgent = AgentType.Agent;
         const vendor = new Vendor();
         vendor.Name = "ООО Ромашка"; vendor.Phones = ["+79001234567"]; vendor.Vatin = "7701234560";
         cheese.Vendor = vendor;
@@ -998,7 +998,7 @@ class CheckSamples {
         const milk1 = new FiscalLine();
         milk1.Name = "Молоко 1л."; milk1.Quantity = 1; milk1.Price = 80; milk1.Sum = 80;
         milk1.Tax = "20"; milk1.TaxSum = 0;
-        milk1.SignMethodCalculation = 4; milk1.SignCalculationObject = 33; milk1.MeasureOfQuantity = 0;
+        milk1.SignMethodCalculation = SignMethodCalculation.FullPayment; milk1.SignCalculationObject = SignCalculationObject.ТМ; milk1.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const fractional = new FractionalQuantity(); fractional.Numerator = 1; fractional.Denominator = 4;
         milk1.FractionalQuantity = fractional;
         kkm.Positions.push(milk1);
@@ -1006,7 +1006,7 @@ class CheckSamples {
         const milk2 = new FiscalLine();
         milk2.Name = "Молоко 1л."; milk2.Quantity = 2; milk2.Price = 15; milk2.Sum = 30;
         milk2.Tax = "22"; milk2.TaxSum = 5.41;
-        milk2.SignMethodCalculation = 4; milk2.SignCalculationObject = 1; milk2.MeasureOfQuantity = 0;
+        milk2.SignMethodCalculation = SignMethodCalculation.FullPayment; milk2.SignCalculationObject = SignCalculationObject.Goods; milk2.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(milk2);
 
         const qr = new BarcodeLine(); qr.Type = "QR"; qr.Barcode = "https://shop.ru"; qr.Alignment = "center";
@@ -1014,7 +1014,7 @@ class CheckSamples {
 
         const picture = new PictureLine();
         picture.Value = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-        picture.Alignment = 3;
+        picture.Alignment = PictureAlignment.Right;
         kkm.Positions.push(picture);
 
         const sep = new SeparatorLine(); sep.lineStyle = LineStyle.Double;
@@ -1036,7 +1036,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 101; line.Sum = 101;
         line.Tax = "0"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const marking = new Marking(); marking.GS1M = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
         line.GoodCodeData = marking;
         kkm.Positions.push(line);
@@ -1051,7 +1051,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 101; line.Sum = 101;
         line.Tax = "0"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.MarkingCode = "0104670540176099215'W9Um\u001d93dGVz";
         kkm.Positions.push(line);
         const payments = new Payments(); payments.Cash = 101; kkm.Payments = payments;
@@ -1065,7 +1065,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Сыр"; line.Quantity = 0.353; line.Price = 200; line.Sum = 70.6;
         line.Tax = "10"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasurementUnit = "11";
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasurementUnit = "11";
         const marking = new Marking(); marking.MarkingCode = "MDEwNDYwMjIyMDAwNjU0OTIxNW9wRmNtSx05M2RHVno=";
         line.GoodCodeData = marking;
         kkm.Positions.push(line);
@@ -1080,7 +1080,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Молоко 1л."; line.Quantity = 1; line.Price = 101; line.Sum = 101;
         line.Tax = "0"; line.TaxSum = 0;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 33; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         const marking = new Marking();
         marking.Gtin = "04670540176099";
         marking.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
@@ -1097,7 +1097,7 @@ class CheckSamples {
         const line = new FiscalLine();
         line.Name = "Коньяк 0.5л."; line.Quantity = 1; line.Price = 2480; line.Sum = 2480;
         line.Tax = "20"; line.TaxSum = 413.33;
-        line.SignMethodCalculation = 4; line.SignCalculationObject = 31; line.MeasureOfQuantity = 0;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.АТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
         line.ExciseAmount = 185.4; line.CountryOfOrigin = "276";
         line.CustomsDeclaration = "10009100/140923/0001122";
         const marking = new Marking(); marking.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
@@ -1114,8 +1114,8 @@ class CheckSamples {
         cashier.Vatin = cashierVatin;
         kkm.Cashier = cashier;
         kkm.NewRequest();
-        kkm.PaymentType = 2;
-        kkm.TaxVariant = 1;
+        kkm.PaymentType = CheckType.SaleReturn;
+        kkm.TaxVariant = TaxSystem.УСН;
 
         const customer = new Customer();
         customer.Info = "ООО 'Рога и Копыта'";
@@ -1137,8 +1137,8 @@ class CheckSamples {
         line1.Department = 1;
         line1.Tax = "20";
         line1.TaxSum = 0;
-        line1.SignMethodCalculation = 1;
-        line1.SignCalculationObject = 10;
+        line1.SignMethodCalculation = SignMethodCalculation.FullPrepayment;
+        line1.SignCalculationObject = SignCalculationObject.Advance;
         kkm.Positions.push(line1);
 
         const line2 = new FiscalLine();
@@ -1151,8 +1151,8 @@ class CheckSamples {
         line2.Department = 1;
         line2.Tax = "none";
         line2.TaxSum = 0;
-        line2.SignMethodCalculation = 1;
-        line2.SignCalculationObject = 10;
+        line2.SignMethodCalculation = SignMethodCalculation.FullPrepayment;
+        line2.SignCalculationObject = SignCalculationObject.Advance;
         kkm.Positions.push(line2);
 
         await kkm.PrintCheck();
@@ -1167,8 +1167,8 @@ class CheckSamples {
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.Electronically = false;
-        kkm.PaymentType = 2;
-        kkm.TaxVariant = 2;
+        kkm.PaymentType = CheckType.SaleReturn;
+        kkm.TaxVariant = TaxSystem.УСНД_Р;
 
         const customer = new Customer();
         customer.Info = "ООО 'Рога и Копыта'";
@@ -1193,8 +1193,8 @@ class CheckSamples {
         line.Department = 2;
         line.Tax = "120";
         line.TaxSum = 0;
-        line.SignMethodCalculation = 3;
-        line.SignCalculationObject = 10;
+        line.SignMethodCalculation = SignMethodCalculation.Advance;
+        line.SignCalculationObject = SignCalculationObject.Advance;
         kkm.Positions.push(line);
 
         await kkm.PrintCheck();
@@ -1208,8 +1208,8 @@ class CheckSamples {
         cashier.Vatin = cashierVatin;
         kkm.Cashier = cashier;
         kkm.NewRequest();
-        kkm.PaymentType = 2;
-        kkm.TaxVariant = 0;
+        kkm.PaymentType = CheckType.SaleReturn;
+        kkm.TaxVariant = TaxSystem.ОСН;
         kkm.Electronically = false;
         kkm.AdditionalAttribute = "1775661887";
 
@@ -1236,8 +1236,8 @@ class CheckSamples {
         line.Department = 1;
         line.Tax = "20";
         line.TaxSum = 0;
-        line.SignMethodCalculation = 4;
-        line.SignCalculationObject = 4;
+        line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        line.SignCalculationObject = SignCalculationObject.Service;
         kkm.Positions.push(line);
 
         await kkm.PrintCheckAsync();
