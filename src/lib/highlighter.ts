@@ -1,6 +1,6 @@
-/** Подсветки TS-кода без внешних зависимостей.*/
 import methodDocs from "./docs/methodDocs.json";
 import typeDocs from "./docs/typeDocs.json";
+import fieldDocs from "./docs/fieldDocs.json";
 
 /** Подсветки TS-кода без внешних зависимостей.*/
 export type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "plain";
@@ -8,7 +8,7 @@ export type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "
 export interface HighlightToken {
     text: string;
     kind: TokenKind;
-    /** Описание метода/типа из JSDoc коннектора (или из самого примера). */
+    /** Описание метода/типа/поля из JSDoc коннектора (или из самого примера). */
     doc?: string;
 }
 
@@ -32,6 +32,7 @@ const TYPES = new Set([
 
 const METHOD_DOCS: Record<string, string> = methodDocs;
 const TYPE_DOCS: Record<string, string> = typeDocs;
+const FIELD_DOCS: Record<string, string> = fieldDocs;
 
 const TOKEN_RE =
     /(\/\/.*$)|(`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_$][A-Za-z0-9_$]*\b)/gm;
@@ -41,6 +42,13 @@ function isFollowedByCall(code: string, end: number): boolean {
     let i = end;
     while (i < code.length && /\s/.test(code[i]!)) i++;
     return code[i] === "(";
+}
+
+/** true, если непосредственно перед позицией start стоит точка (значит, это доступ к полю/методу через объект). */
+function isPrecededByDot(code: string, start: number): boolean {
+    let i = start - 1;
+    while (i >= 0 && /\s/.test(code[i]!)) i--;
+    return code[i] === ".";
 }
 
 export function highlightTs(code: string): HighlightToken[] {
@@ -68,14 +76,22 @@ export function highlightTs(code: string): HighlightToken[] {
         } else if (ident) {
             const isType = TYPES.has(ident) || previousWasNew || /^[A-Z]/.test(ident);
             const kind: TokenKind = KEYWORDS.has(ident) ? "keyword" : isType ? "type" : "plain";
+            const end = match.index + full.length;
+            const isCall = isFollowedByCall(code, end);
 
             let doc: string | undefined;
             if (kind !== "keyword") {
-                if (isFollowedByCall(code, match.index + full.length)) {
+                if (isCall) {
+                    // Вызов метода: kkm.PrintCheck(), examples.checkSample01(...).
                     doc = METHOD_DOCS[ident];
                 }
                 if (!doc && isType) {
+                    // Имя типа (DTO/enum/interface), в т.ч. как аннотация или "new X()".
                     doc = TYPE_DOCS[ident];
+                }
+                if (!doc && !isCall && isPrecededByDot(code, match.index)) {
+                    // Доступ к полю через точку: kkm.DeviceName, line.Price — не вызов, не тип.
+                    doc = FIELD_DOCS[ident];
                 }
             }
 

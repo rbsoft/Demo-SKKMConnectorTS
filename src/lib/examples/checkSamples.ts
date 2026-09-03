@@ -1,4 +1,4 @@
-import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity, AgentType, CheckTimeZone, PictureAlignment } from "skkmconnectorts";
+import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity, AgentType, CheckTimeZone, PictureAlignment, ElectronicPaymentMethod } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -531,10 +531,10 @@ class CheckSamples {
         this.base(sample, 1, 0);
         const { kkm } = sample;
         const ep1 = new ElectronicPayment();
-        ep1.Amount = 60; ep1.PaymentMethod = 3; ep1.Identifiers = "RRN=123456789012"; ep1.AdditionalInformation = "Карта *1234";
+        ep1.Amount = 60; ep1.PaymentMethod = ElectronicPaymentMethod.FullPayment; ep1.Identifiers = "RRN=123456789012"; ep1.AdditionalInformation = "Карта *1234";
         kkm.ElectronicPayments.push(ep1);
         const ep2 = new ElectronicPayment();
-        ep2.Amount = 40; ep2.PaymentMethod = 3; ep2.Identifiers = "RRN=987654321000"; ep2.AdditionalInformation = "СБП";
+        ep2.Amount = 40; ep2.PaymentMethod = ElectronicPaymentMethod.FullPayment; ep2.Identifiers = "RRN=987654321000"; ep2.AdditionalInformation = "СБП";
         kkm.ElectronicPayments.push(ep2);
         kkm.Positions.push(this.waterLine(100));
         const payments = new Payments(); payments.ElectronicPayment = 100; kkm.Payments = payments;
@@ -587,7 +587,7 @@ class CheckSamples {
         const barcodes: { type: string; code: string }[] = [{ type: "QR", code: "https://shop.ru/check" }, { type: "EAN13", code: "4601234567893" }, { type: "EAN8", code: "96385074" }, { type: "CODE128", code: "ABC-12345" }, { type: "CODE39", code: "CODE39-TEST" }, { type: "CODE93", code: "CODE93" }, { type: "PDF417", code: "pdf417-payload" }, { type: "UPCA", code: "012345678905" }, { type: "UPCE", code: "04252614" }, { type: "ITF", code: "1234567890" }, { type: "CODABAR", code: "A123456A" }, { type: "CODE32", code: "01234567" }];
         for (const { type, code } of barcodes) {
             const barcode = new BarcodeLine();
-            barcode.Type = type; barcode.Barcode = code; barcode.Alignment = "center";
+            barcode.Type = type; barcode.Value = code; barcode.Alignment = "center";
             kkm.Positions.push(barcode);
         }
         const payments = new Payments(); payments.Cash = 10; kkm.Payments = payments;
@@ -623,10 +623,10 @@ class CheckSamples {
         const thanks = new TextLine(); thanks.Text = "Спасибо за покупку"; thanks.Font = "Small"; thanks.Alignment = "center";
         kkm.Positions.push(thanks);
 
-        const qr = new BarcodeLine(); qr.Type = "QR"; qr.Barcode = "https://shop.ru/loyalty"; qr.Alignment = "center";
+        const qr = new BarcodeLine(); qr.Type = "QR"; qr.Value = "https://shop.ru/loyalty"; qr.Alignment = "center";
         kkm.Positions.push(qr);
 
-        const ean = new BarcodeLine(); ean.Type = "EAN13"; ean.Barcode = "4601234567890"; ean.Alignment = "left";
+        const ean = new BarcodeLine(); ean.Type = "EAN13"; ean.Value = "4601234567890"; ean.Alignment = "left";
         kkm.Positions.push(ean);
 
         const picture = new PictureLine();
@@ -677,7 +677,7 @@ class CheckSamples {
         this.base(sample, 1, 0);
         const { kkm } = sample;
         kkm.Positions.push(this.waterLine(10));
-        const barcode = new BarcodeLine(); barcode.Type = ""; barcode.Barcode = "123";
+        const barcode = new BarcodeLine(); barcode.Type = ""; barcode.Value = "123";
         kkm.Positions.push(barcode);
         const payments = new Payments(); payments.Cash = 10; kkm.Payments = payments;
         await kkm.PrintCheck();
@@ -971,7 +971,7 @@ class CheckSamples {
         opAttr.DateTime = "19.08.2026"; opAttr.OperationId = 42; opAttr.OperationData = "Оплата по договору";
         kkm.OperationalAttribute = opAttr;
         const ep = new ElectronicPayment();
-        ep.Amount = 100; ep.PaymentMethod = 3; ep.Identifiers = "RRN=1"; ep.AdditionalInformation = "Карта *1234";
+        ep.Amount = 100; ep.PaymentMethod = ElectronicPaymentMethod.FullPayment; ep.Identifiers = "RRN=1"; ep.AdditionalInformation = "Карта *1234";
         kkm.ElectronicPayments.push(ep);
 
         const title = new TextLine(); title.Text = "Комплексный чек"; title.Font = "Big"; title.Alignment = "center";
@@ -1009,7 +1009,7 @@ class CheckSamples {
         milk2.SignMethodCalculation = SignMethodCalculation.FullPayment; milk2.SignCalculationObject = SignCalculationObject.Goods; milk2.MeasureOfQuantity = MeasureOfQuantity.Piece;
         kkm.Positions.push(milk2);
 
-        const qr = new BarcodeLine(); qr.Type = "QR"; qr.Barcode = "https://shop.ru"; qr.Alignment = "center";
+        const qr = new BarcodeLine(); qr.Type = "QR"; qr.Value = "https://shop.ru"; qr.Alignment = "center";
         kkm.Positions.push(qr);
 
         const picture = new PictureLine();
@@ -1242,8 +1242,762 @@ class CheckSamples {
 
         await kkm.PrintCheckAsync();
     }
-    
 
+    /**
+     * checkSampleComplex: Комплексный чек — несколько строк товаров разных типов
+     * (простой товар, скидка, маркировка, частичное выбытие маркировки,
+     * подарочная карта, комиссионный товар) и несколько видов оплаты.
+     */
+        async checkSampleComplex(sample: Sample) {
+        this.base(sample, 1, 0);
+        const { kkm } = sample;
+        kkm.Customer = this.customerRogaIKopyta();
+
+        // 1. Простой товар — без скидок, маркировки, агента.
+        const simple = new FiscalLine();
+        simple.Name = "Батарейка АА, уп. 2шт.";
+        simple.Quantity = 2;
+        simple.Price = 50;
+        simple.Sum = 100;
+        simple.Tax = "20";
+        simple.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        simple.SignCalculationObject = SignCalculationObject.Goods;
+        kkm.Positions.push(simple);
+
+        // 2. Строка со скидкой — DiscountSum заполнен, Sum меньше Price*Quantity.
+        const discounted = new FiscalLine();
+        discounted.Name = "Кофе в зёрнах, 1кг";
+        discounted.Quantity = 1;
+        discounted.Price = 800;
+        discounted.DiscountSum = 50;
+        discounted.Sum = 750;
+        discounted.Tax = "20";
+        discounted.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        discounted.SignCalculationObject = SignCalculationObject.Goods;
+        kkm.Positions.push(discounted);
+
+        // 3. Строка с маркировкой — MarkingCode + GoodCodeData, признак ТМ (маркированный, не подакцизный).
+        const marked = new FiscalLine();
+        marked.Name = "Футболка хлопковая, р.M";
+        marked.Quantity = 1;
+        marked.Price = 1200;
+        marked.Sum = 1200;
+        marked.Tax = "20";
+        marked.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        marked.SignCalculationObject = SignCalculationObject.ТМ;
+        marked.MeasurementUnit = "0";
+        const markingData = new Marking();
+        markingData.GS1M = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
+        marked.GoodCodeData = markingData;
+        marked.MarkingCode = markingData.GS1M;
+        kkm.Positions.push(marked);
+
+        // 4. Строка с частичным выбытием маркировки — продана часть маркированной
+        //    единицы (напр. отрез от рулона), FractionalQuantity = 2 из 50.
+        const partial = new FiscalLine();
+        partial.Name = "Ткань костюмная (рулон 50м)";
+        partial.Quantity = 2;
+        partial.Price = 100;
+        partial.Sum = 200;
+        partial.Tax = "20";
+        partial.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        partial.SignCalculationObject = SignCalculationObject.ТМ;
+        partial.MeasurementUnit = "0";
+        const partialMarking = new Marking();
+        partialMarking.GS1M = "0104607010350246215Ds>JRjNE!jZ! 93dGVz";
+        partial.GoodCodeData = partialMarking;
+        partial.MarkingCode = partialMarking.GS1M;
+        const fractional = new FractionalQuantity();
+        fractional.Numerator = 2;
+        fractional.Denominator = 50;
+        partial.FractionalQuantity = fractional;
+        kkm.Positions.push(partial);
+
+        // 5. Строка с подарочной картой — по 54-ФЗ это аванс (реального товара ещё
+        //    нет), а не обычный товар: SignCalculationObject.Advance.
+        const giftCard = new FiscalLine();
+        giftCard.Name = "Подарочная карта номиналом 1000 руб.";
+        giftCard.Quantity = 1;
+        giftCard.Price = 1000;
+        giftCard.Sum = 1000;
+        giftCard.Tax = "20";
+        giftCard.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        giftCard.SignCalculationObject = SignCalculationObject.Advance;
+        kkm.Positions.push(giftCard);
+
+        // 6. Строка с комиссионным товаром — SignSubjectCalculationAgent = Commissioner,
+        const commission = new FiscalLine();
+        commission.Name = "Часы наручные (комиссионный товар)";
+        commission.Quantity = 1;
+        commission.Price = 3500;
+        commission.Sum = 3500;
+        commission.Tax = "20";
+        commission.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        commission.SignCalculationObject = SignCalculationObject.Goods;
+        commission.SignSubjectCalculationAgent = AgentType.Commissioner;
+        const consignor = new Vendor();
+        consignor.Name = "ИП Сидоров Сидор Сидорович";
+        consignor.Vatin = "500100732200";
+        consignor.Phones = ["+79001234567"];
+        commission.Vendor = consignor;
+        kkm.Positions.push(commission);
+
+        const payments = new Payments();
+        payments.Cash = 3750;
+        payments.ElectronicPayment = 3000;
+        kkm.Payments = payments;
+
+        await kkm.PrintCheck();
+        if (!kkm.Ok) throw new Error(kkm.ErrorDescription);
+    }
+
+    /**
+     * checkSampleUltimate: Максимально комплексный чек — все 33 значения
+     * SignCalculationObject, все ставки НДС, полный набор реквизитов
+     * (агент, покупатель, атрибуты), маркировка, штрихкоды, картинка.
+     */
+    async checkSampleUltimate(sample: Sample) {
+        const { kkm, deviceName, cashierName, cashierVatin } = sample;
+        kkm.DeviceName = deviceName;
+        kkm.NewRequest();
+        kkm.PaymentType = CheckType.Sale;
+        kkm.TaxVariant = TaxSystem.ОСН;
+ 
+        const cashier = new Cashier();
+        cashier.Name = cashierName;
+        cashier.Vatin = cashierVatin;
+        kkm.Cashier = cashier;
+ 
+        const header = new TextLine();
+        header.Text = "[center]Комплексный чек: объекты, НДС, агент, маркировка";
+        header.Font = "Big";
+        header.Alignment = "center";
+        kkm.Positions.push(header);
+ 
+        const sep1 = new SeparatorLine();
+        sep1.lineStyle = LineStyle.Dotted;
+        kkm.Positions.push(sep1);
+
+        const p0a = new FiscalLine();
+        p0a.Name = "Товар";
+        p0a.Quantity = 2;
+        p0a.Price = 6;
+        p0a.Sum = 10.0;
+        p0a.Tax = "none";
+        p0a.TaxSum = 0;
+        p0a.SignMethodCalculation = SignMethodCalculation.FullPrepayment;
+        p0a.SignCalculationObject = SignCalculationObject.Goods;
+        p0a.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        p0a.Department = 1;
+        p0a.DiscountSum = 2;
+        p0a.AdditionalAttribute = "Доп. реквизит товара";
+        p0a.ProductCode = "2208 20 290 0";
+        const agent0a = new Agent();
+        agent0a.PayingAgentOperation = "Приём платежей";
+        agent0a.PayingAgentPhone = ["+79001234567"];
+        agent0a.ReceivePaymentsOperatorPhone = ["+79001234567"];
+        agent0a.MoneyTransferOperatorPhone = ["+79001234567"];
+        agent0a.MoneyTransferOperatorName = "ООО Рога и копыта";
+        agent0a.MoneyTransferOperatorAddress = "г. Москва, ул. Ленина, д. 1";
+        agent0a.MoneyTransferOperatorVatin = "7701234560";
+        p0a.AgentData = agent0a;
+        const vendor0a = new Vendor();
+        vendor0a.Phones = ["+79001234567", "+79007654321"];
+        vendor0a.Name = "ООО Ромашка";
+        vendor0a.Vatin = "7701234560";
+        p0a.Vendor = vendor0a;
+        kkm.Positions.push(p0a);
+ 
+        const p0b = new FiscalLine();
+        p0b.Name = "Подакцизный товар";
+        p0b.Quantity = 1;
+        p0b.Price = 10;
+        p0b.Sum = 10.0;
+        p0b.Tax = "20";
+        p0b.TaxSum = 1.67;
+        p0b.SignMethodCalculation = SignMethodCalculation.PartialPrepayment;
+        p0b.SignCalculationObject = SignCalculationObject.ExcisableGoods;
+        p0b.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        p0b.SignSubjectCalculationAgent = AgentType.Agent;
+        const agent0b = new Agent();
+        agent0b.PayingAgentOperation = "Приём платежей";
+        agent0b.PayingAgentPhone = ["+79001234567"];
+        agent0b.ReceivePaymentsOperatorPhone = ["+79001234567"];
+        agent0b.MoneyTransferOperatorPhone = ["+79001234567"];
+        agent0b.MoneyTransferOperatorName = "ООО Рога и копыта";
+        agent0b.MoneyTransferOperatorAddress = "г. Москва, ул. Ленина, д. 1";
+        agent0b.MoneyTransferOperatorVatin = "7701234560";
+        p0b.AgentData = agent0b;
+        p0b.Department = 2;
+        p0b.DiscountSum = 0;
+        p0b.ExciseAmount = 5.5;
+        p0b.CountryOfOrigin = "643";
+        p0b.CustomsDeclaration = "10009100/220211/0001122";
+        p0b.ProductCode = "2402 20 900 0";
+        p0b.AdditionalAttribute = "Подакциз";
+        kkm.Positions.push(p0b);
+ 
+        const p0c = new FiscalLine();
+        p0c.Name = "Работа";
+        p0c.Quantity = 1;
+        p0c.Price = 10;
+        p0c.Sum = 10.0;
+        p0c.Tax = "5";
+        p0c.TaxSum = 0;
+        p0c.SignMethodCalculation = SignMethodCalculation.Advance;
+        p0c.SignCalculationObject = SignCalculationObject.Work;
+        p0c.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        p0c.SignSubjectCalculationAgent = AgentType.Agent;
+        const vendor0c = new Vendor();
+        vendor0c.Phones = ["+79001234567", "+79007654321"];
+        vendor0c.Name = "ООО Ромашка";
+        vendor0c.Vatin = "7701234560";
+        p0c.Vendor = vendor0c;
+        kkm.Positions.push(p0c);
+ 
+        const p0d = new FiscalLine();
+        p0d.Name = "Услуга";
+        p0d.Quantity = 1;
+        p0d.Price = 10;
+        p0d.Sum = 10.0;
+        p0d.Tax = "5/105";
+        p0d.TaxSum = 0;
+        p0d.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        p0d.SignCalculationObject = SignCalculationObject.Service;
+        p0d.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        p0d.SignSubjectCalculationAgent = AgentType.Agent;
+        const agent0d = new Agent();
+        agent0d.PayingAgentOperation = "Приём платежей";
+        agent0d.PayingAgentPhone = ["+79001234567"];
+        agent0d.ReceivePaymentsOperatorPhone = ["+79001234567"];
+        agent0d.MoneyTransferOperatorPhone = ["+79001234567"];
+        agent0d.MoneyTransferOperatorName = "ООО Рога и копыта";
+        agent0d.MoneyTransferOperatorAddress = "г. Москва, ул. Ленина, д. 1";
+        agent0d.MoneyTransferOperatorVatin = "7701234560";
+        p0d.AgentData = agent0d;
+        const vendor0d = new Vendor();
+        vendor0d.Phones = ["+79001234567", "+79007654321"];
+        vendor0d.Name = "ООО Ромашка";
+        vendor0d.Vatin = "7701234560";
+        p0d.Vendor = vendor0d;
+        kkm.Positions.push(p0d);
+ 
+        const p1 = new FiscalLine();
+        p1.Name = "Ставка азартной игры";
+        p1.Quantity = 1;
+        p1.Price = 10;
+        p1.Sum = 10.0;
+        p1.Tax = "7";
+        p1.TaxSum = 0;
+        p1.SignMethodCalculation = 5;
+        p1.SignCalculationObject = 5;
+        p1.MeasureOfQuantity = 0;
+        p1.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p1);
+ 
+        const p2 = new FiscalLine();
+        p2.Name = "Выигрыш азартной игры";
+        p2.Quantity = 1;
+        p2.Price = 10;
+        p2.Sum = 10.0;
+        p2.Tax = "7/107";
+        p2.TaxSum = 0;
+        p2.SignMethodCalculation = 6;
+        p2.SignCalculationObject = 6;
+        p2.MeasureOfQuantity = 0;
+        p2.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p2);
+ 
+        const p3 = new FiscalLine();
+        p3.Name = "Лотерейный билет";
+        p3.Quantity = 1;
+        p3.Price = 10;
+        p3.Sum = 10.0;
+        p3.Tax = "10";
+        p3.TaxSum = 0;
+        p3.SignMethodCalculation = 7;
+        p3.SignCalculationObject = 7;
+        p3.MeasureOfQuantity = 0;
+        p3.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p3);
+ 
+        const p4 = new FiscalLine();
+        p4.Name = "Выигрыш лотереи";
+        p4.Quantity = 1;
+        p4.Price = 10;
+        p4.Sum = 10.0;
+        p4.Tax = "10/110";
+        p4.TaxSum = 0;
+        p4.SignMethodCalculation = 1;
+        p4.SignCalculationObject = 8;
+        p4.MeasureOfQuantity = 0;
+        p4.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p4);
+ 
+        const p5 = new FiscalLine();
+        p5.Name = "Предоставление РИД";
+        p5.Quantity = 1;
+        p5.Price = 10;
+        p5.Sum = 10.0;
+        p5.Tax = "18";
+        p5.TaxSum = 0;
+        p5.SignMethodCalculation = 2;
+        p5.SignCalculationObject = 9;
+        p5.MeasureOfQuantity = 0;
+        p5.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p5);
+ 
+        const p6 = new FiscalLine();
+        p6.Name = "Платёж";
+        p6.Quantity = 1;
+        p6.Price = 10;
+        p6.Sum = 10.0;
+        p6.Tax = "18/118";
+        p6.TaxSum = 0;
+        p6.SignMethodCalculation = 3;
+        p6.SignCalculationObject = 10;
+        p6.MeasureOfQuantity = 0;
+        p6.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p6);
+ 
+        const p7 = new FiscalLine();
+        p7.Name = "Агентское вознаграждение";
+        p7.Quantity = 1;
+        p7.Price = 10;
+        p7.Sum = 10.0;
+        p7.Tax = "20";
+        p7.TaxSum = 0;
+        p7.SignMethodCalculation = 4;
+        p7.SignCalculationObject = 11;
+        p7.MeasureOfQuantity = 0;
+        p7.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p7);
+ 
+        const p8 = new FiscalLine();
+        p8.Name = "Составной предмет расчёта";
+        p8.Quantity = 1;
+        p8.Price = 10;
+        p8.Sum = 10.0;
+        p8.Tax = "20/120";
+        p8.TaxSum = 0;
+        p8.SignMethodCalculation = 5;
+        p8.SignCalculationObject = 12;
+        p8.MeasureOfQuantity = 0;
+        p8.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p8);
+ 
+        const p9 = new FiscalLine();
+        p9.Name = "Иной предмет расчёта";
+        p9.Quantity = 1;
+        p9.Price = 10;
+        p9.Sum = 10.0;
+        p9.Tax = "22";
+        p9.TaxSum = 0;
+        p9.SignMethodCalculation = 6;
+        p9.SignCalculationObject = 13;
+        p9.MeasureOfQuantity = 255;
+        p9.SignSubjectCalculationAgent = AgentType.Agent;
+        p9.MeasurementUnit = "255";
+        kkm.Positions.push(p9);
+ 
+        const p10 = new FiscalLine();
+        p10.Name = "Имущественное право";
+        p10.Quantity = 1;
+        p10.Price = 10;
+        p10.Sum = 10.0;
+        p10.Tax = "22/122";
+        p10.TaxSum = 0;
+        p10.SignMethodCalculation = 7;
+        p10.SignCalculationObject = 14;
+        p10.MeasureOfQuantity = 0;
+        p10.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p10);
+ 
+        const p11 = new FiscalLine();
+        p11.Name = "Внереализационный доход";
+        p11.Quantity = 1;
+        p11.Price = 10;
+        p11.Sum = 10.0;
+        p11.Tax = "none";
+        p11.TaxSum = 0;
+        p11.SignMethodCalculation = 1;
+        p11.SignCalculationObject = 15;
+        p11.MeasureOfQuantity = 0;
+        p11.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p11);
+ 
+        const p12 = new FiscalLine();
+        p12.Name = "Страховые взносы";
+        p12.Quantity = 1;
+        p12.Price = 10;
+        p12.Sum = 10.0;
+        p12.Tax = "0";
+        p12.TaxSum = 0;
+        p12.SignMethodCalculation = 2;
+        p12.SignCalculationObject = 16;
+        p12.MeasureOfQuantity = 0;
+        p12.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p12);
+ 
+        const p13 = new FiscalLine();
+        p13.Name = "Торговый сбор";
+        p13.Quantity = 1;
+        p13.Price = 10;
+        p13.Sum = 10.0;
+        p13.Tax = "5";
+        p13.TaxSum = 0;
+        p13.SignMethodCalculation = 3;
+        p13.SignCalculationObject = 17;
+        p13.MeasureOfQuantity = 0;
+        p13.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p13);
+ 
+        const p14 = new FiscalLine();
+        p14.Name = "Курортный сбор";
+        p14.Quantity = 1;
+        p14.Price = 10;
+        p14.Sum = 10.0;
+        p14.Tax = "5/105";
+        p14.TaxSum = 0;
+        p14.SignMethodCalculation = 4;
+        p14.SignCalculationObject = 18;
+        p14.MeasureOfQuantity = 0;
+        p14.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p14);
+ 
+        const p15 = new FiscalLine();
+        p15.Name = "Залог";
+        p15.Quantity = 1;
+        p15.Price = 10;
+        p15.Sum = 10.0;
+        p15.Tax = "7";
+        p15.TaxSum = 0;
+        p15.SignMethodCalculation = 5;
+        p15.SignCalculationObject = 19;
+        p15.MeasureOfQuantity = 0;
+        p15.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p15);
+ 
+        const p16 = new FiscalLine();
+        p16.Name = "Расход";
+        p16.Quantity = 1;
+        p16.Price = 10;
+        p16.Sum = 10.0;
+        p16.Tax = "7/107";
+        p16.TaxSum = 0;
+        p16.SignMethodCalculation = 6;
+        p16.SignCalculationObject = 20;
+        p16.MeasureOfQuantity = 0;
+        p16.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p16);
+ 
+        const p17 = new FiscalLine();
+        p17.Name = "Взносы на ОПС ИП";
+        p17.Quantity = 1;
+        p17.Price = 10;
+        p17.Sum = 10.0;
+        p17.Tax = "10";
+        p17.TaxSum = 0;
+        p17.SignMethodCalculation = 7;
+        p17.SignCalculationObject = 21;
+        p17.MeasureOfQuantity = 0;
+        p17.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p17);
+ 
+        const p18 = new FiscalLine();
+        p18.Name = "Взносы на ОПС";
+        p18.Quantity = 1;
+        p18.Price = 10;
+        p18.Sum = 10.0;
+        p18.Tax = "10/110";
+        p18.TaxSum = 0;
+        p18.SignMethodCalculation = 1;
+        p18.SignCalculationObject = 22;
+        p18.MeasureOfQuantity = 0;
+        p18.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p18);
+ 
+        const p19 = new FiscalLine();
+        p19.Name = "Взносы на ОМС ИП";
+        p19.Quantity = 1;
+        p19.Price = 10;
+        p19.Sum = 10.0;
+        p19.Tax = "18";
+        p19.TaxSum = 0;
+        p19.SignMethodCalculation = 2;
+        p19.SignCalculationObject = SignCalculationObject.MedicalContributionIp;
+        p19.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p19);
+ 
+        const p20 = new FiscalLine();
+        p20.Name = "Взносы на ОМС";
+        p20.Quantity = 1;
+        p20.Price = 10;
+        p20.Sum = 10.0;
+        p20.Tax = "18/118";
+        p20.TaxSum = 0;
+        p20.SignMethodCalculation = 3;
+        p20.SignCalculationObject = 24;
+        p20.MeasureOfQuantity = 0;
+        p20.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p20);
+ 
+        const p21 = new FiscalLine();
+        p21.Name = "Взносы на ОСС";
+        p21.Quantity = 1;
+        p21.Price = 10;
+        p21.Sum = 10.0;
+        p21.Tax = "20";
+        p21.TaxSum = 0;
+        p21.SignMethodCalculation = 4;
+        p21.SignCalculationObject = 25;
+        p21.MeasureOfQuantity = 0;
+        p21.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p21);
+ 
+        const p22 = new FiscalLine();
+        p22.Name = "Платёж казино";
+        p22.Quantity = 1;
+        p22.Price = 10;
+        p22.Sum = 10.0;
+        p22.Tax = "20/120";
+        p22.TaxSum = 0;
+        p22.SignMethodCalculation = 5;
+        p22.SignCalculationObject = 26;
+        p22.MeasureOfQuantity = 0;
+        p22.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p22);
+ 
+        const p23 = new FiscalLine();
+        p23.Name = "Выдача денежных средств";
+        p23.Quantity = 1;
+        p23.Price = 10;
+        p23.Sum = 10.0;
+        p23.Tax = "22";
+        p23.TaxSum = 0;
+        p23.SignMethodCalculation = 6;
+        p23.SignCalculationObject = 27;
+        p23.MeasureOfQuantity = 0;
+        p23.SignSubjectCalculationAgent = AgentType.Agent;
+        kkm.Positions.push(p23);
+
+        const pAtnm = new FiscalLine();
+        pAtnm.Name = "АТНМ";
+        pAtnm.Quantity = 1;
+        pAtnm.Price = 10;
+        pAtnm.Sum = 10.0;
+        pAtnm.Tax = "20";
+        pAtnm.TaxSum = 1.67;
+        pAtnm.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        pAtnm.SignCalculationObject = SignCalculationObject.АТНМ;
+        pAtnm.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        pAtnm.SignSubjectCalculationAgent = AgentType.Agent;
+        pAtnm.ExciseAmount = 12.3;
+        pAtnm.CountryOfOrigin = "276";
+        pAtnm.CustomsDeclaration = "10009100/140923/0001122";
+        pAtnm.ProductCode = "2208 20 290 0";
+        kkm.Positions.push(pAtnm);
+ 
+        const pAtm = new FiscalLine();
+        pAtm.Name = "АТМ";
+        pAtm.Quantity = 1;
+        pAtm.Price = 10;
+        pAtm.Sum = 10.0;
+        pAtm.Tax = "20";
+        pAtm.TaxSum = 1.67;
+        pAtm.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        pAtm.SignCalculationObject = SignCalculationObject.АТМ;
+        pAtm.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        pAtm.SignSubjectCalculationAgent = AgentType.Agent;
+        pAtm.ExciseAmount = 185.4;
+        pAtm.CountryOfOrigin = "276";
+        pAtm.CustomsDeclaration = "10009100/140923/0001122";
+        pAtm.ProductCode = "2208 20 290 0";
+        pAtm.AdditionalAttribute = "Импорт АТМ";
+        const markingAtm = new Marking();
+        markingAtm.MarkingCode = "MDEwNDYwMTkwNzAwMjgwNTIxNUR0RDJReUlCSjVrYR05MUYwMTMdOTJnajR4alVwdzlCZHVLUXZhT3pNYmFyeGhkVFRqWmp1cFR0RkFZOTl0WmhVPQ==";
+        markingAtm.Gtin = "04601907002805";
+        markingAtm.StampType = "05";
+        markingAtm.SerialNumber = "DtD2QyIBJ5ka";
+        pAtm.GoodCodeData = markingAtm;
+        const industryAtm = new Industry();
+        industryAtm.IdentifierFoiv = "030";
+        industryAtm.DocumentDate = "21.11.2023";
+        industryAtm.DocumentNumber = "1944";
+        industryAtm.AttributeValue = "UUID=8f3a9d1c-7e2b-4a5f-9c8d-1e2f3a4b5c6d&Time=1746530733410";
+        pAtm.IndustryAttribute = industryAtm;
+        kkm.Positions.push(pAtm);
+ 
+        const pTnm = new FiscalLine();
+        pTnm.Name = "ТНМ";
+        pTnm.Quantity = 1;
+        pTnm.Price = 10;
+        pTnm.Sum = 10.0;
+        pTnm.Tax = "10";
+        pTnm.TaxSum = 0;
+        pTnm.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        pTnm.SignCalculationObject = SignCalculationObject.ТНМ;
+        pTnm.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        pTnm.SignSubjectCalculationAgent = AgentType.Agent;
+        pTnm.ProductCode = "0402 10 190 0";
+        kkm.Positions.push(pTnm);
+
+        const pTm = new FiscalLine();
+        pTm.Name = "ТМ";
+        pTm.Quantity = 1;
+        pTm.Price = 10;
+        pTm.Sum = 10.0;
+        pTm.Tax = "10";
+        pTm.TaxSum = 0.91;
+        pTm.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        pTm.SignCalculationObject = SignCalculationObject.ТМ;
+        pTm.MeasureOfQuantity = MeasureOfQuantity.Piece;
+        pTm.SignSubjectCalculationAgent = AgentType.Agent;
+        const fractionTm = new FractionalQuantity();
+        fractionTm.Numerator = 1;
+        fractionTm.Denominator = 4;
+        pTm.FractionalQuantity = fractionTm;
+        pTm.MarkingCode = "MDEwNDYwNzAxMDM1MDI0NjIxNURzPkpSak5FIWpaIR05M2RHVno=";
+        const industryTm = new Industry();
+        industryTm.IdentifierFoiv = "030";
+        industryTm.DocumentDate = "21.11.2023";
+        industryTm.DocumentNumber = "1944";
+        industryTm.AttributeValue = "UUID=8f3a9d1c-7e2b-4a5f-9c8d-1e2f3a4b5c6d&Time=1746530733410";
+        pTm.IndustryAttribute = industryTm;
+        kkm.Positions.push(pTm);
+ 
+        const pCheese = new FiscalLine();
+        pCheese.Name = "Сыр";
+        pCheese.Quantity = 0.5;
+        pCheese.Price = 20;
+        pCheese.Sum = 10.0;
+        pCheese.Tax = "10";
+        pCheese.TaxSum = 0.91;
+        pCheese.SignMethodCalculation = SignMethodCalculation.FullPayment;
+        pCheese.SignCalculationObject = SignCalculationObject.ТМ;
+        pCheese.MeasureOfQuantity = MeasureOfQuantity.Kilogram;
+        pCheese.SignSubjectCalculationAgent = AgentType.Agent;
+        pCheese.MeasurementUnit = "11";
+        const markingCheese = new Marking();
+        markingCheese.MarkingCode = "MDEwNDYwMjIyMDAwNjU0OTIxNW9wRmNtSx05M2RHVno=";
+        pCheese.GoodCodeData = markingCheese;
+        const industryCheese = new Industry();
+        industryCheese.IdentifierFoiv = "030";
+        industryCheese.DocumentDate = "21.11.2023";
+        industryCheese.DocumentNumber = "1944";
+        industryCheese.AttributeValue = "UUID=8f3a9d1c-7e2b-4a5f-9c8d-1e2f3a4b5c6d&Time=1746530733410";
+        pCheese.IndustryAttribute = industryCheese;
+        kkm.Positions.push(pCheese);
+ 
+        const bc1 = new BarcodeLine();
+        bc1.Type = "CODE128";
+        bc1.Value = "ABC-12345";
+        bc1.Alignment = "center";
+        kkm.Positions.push(bc1);
+ 
+        const bc2 = new BarcodeLine();
+        bc2.Type = "QR";
+        bc2.Value = "https://shop.ru";
+        bc2.Alignment = "center";
+        kkm.Positions.push(bc2);
+ 
+        const pic = new PictureLine();
+        pic.Value = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+        pic.Alignment = PictureAlignment.Right;
+        kkm.Positions.push(pic);
+ 
+        const sep2 = new SeparatorLine();
+        sep2.lineStyle = LineStyle.Dotted;
+        kkm.Positions.push(sep2);
+        
+        const epLabels: [ElectronicPaymentMethod, string, string][] = [
+            [ElectronicPaymentMethod.FullPrepayment, "M=0", "Не определено"],
+            [ElectronicPaymentMethod.PartialPrepayment, "M=1", "Банковская карта"],
+            [ElectronicPaymentMethod.Advance, "M=2", "СБП"],
+            [ElectronicPaymentMethod.FullPayment, "RRN=123456789012", "Карта *1234"],
+            [ElectronicPaymentMethod.PartialPaymentAndCredit, "M=4", "Перевод с банка"],
+            [ElectronicPaymentMethod.CreditTransfer, "M=5", "Эл. кошелёк"],
+            [ElectronicPaymentMethod.CreditPayment, "M=6", "Иной безнал"],
+        ];
+        for (const [method, ids, info] of epLabels) {
+            const ep = new ElectronicPayment();
+            ep.Amount = 10;
+            ep.PaymentMethod = method;
+            ep.Identifiers = ids;
+            ep.AdditionalInformation = info;
+            kkm.ElectronicPayments.push(ep);
+        }
+ 
+        // Реквизиты чека верхнего уровня
+        kkm.AgentSign = AgentType.Agent;
+        const agentTop = new Agent();
+        agentTop.PayingAgentOperation = "Приём платежей";
+        agentTop.PayingAgentPhone = ["+79001234567"];
+        agentTop.ReceivePaymentsOperatorPhone = ["+79001234567"];
+        agentTop.MoneyTransferOperatorPhone = ["+79001234567"];
+        agentTop.MoneyTransferOperatorName = "ООО Рога и копыта";
+        agentTop.MoneyTransferOperatorAddress = "г. Москва, ул. Ленина, д. 1";
+        agentTop.MoneyTransferOperatorVatin = "7701234560";
+        kkm.Agent = agentTop;
+ 
+        const vendorTop = new Vendor();
+        vendorTop.Phones = ["+79001234567", "+79007654321"];
+        vendorTop.Name = "ООО Ромашка";
+        vendorTop.Vatin = "7701234560";
+        kkm.Vendor = vendorTop;
+ 
+        const customer = new Customer();
+        customer.Info = "ООО Ромашка";
+        customer.Vatin = "7701234560";
+        customer.Email = "ivanov@mail.ru";
+        customer.Phone = "+79001234567";
+        customer.DateOfBirth = "01.01.1990";
+        customer.Citizenship = "643";
+        customer.DocumentTypeCode = "21";
+        customer.DocumentData = "4509 123456";
+        customer.Address = "г. Москва, ул. Ленина, д. 1";
+        kkm.Customer = customer;
+ 
+        kkm.SenderEmail = "ivanov@mail.ru";
+        kkm.SaleAddress = "г. Москва, ул. Ленина, д. 1";
+        kkm.SaleLocation = "https://shop.ru";
+ 
+        const userAttr = new UserAttribute();
+        userAttr.Name = "НомерЗаказа";
+        userAttr.Value = "42";
+        kkm.UserAttribute = userAttr;
+ 
+        const opAttr = new OperationalAttribute();
+        opAttr.DateTime = "03.09.2026";
+        opAttr.OperationId = 42;
+        opAttr.OperationData = "Оплата по договору";
+        kkm.OperationalAttribute = opAttr;
+ 
+        const industryTop = new Industry();
+        industryTop.IdentifierFoiv = "030";
+        industryTop.DocumentDate = "21.11.2023";
+        industryTop.DocumentNumber = "1944";
+        industryTop.AttributeValue = "UUID=8f3a9d1c-7e2b-4a5f-9c8d-1e2f3a4b5c6d&Time=1746530733410";
+        kkm.IndustryAttribute = industryTop;
+ 
+        kkm.TimeZone = CheckTimeZone.MskPlus5;
+        kkm.TextBefore = "Текст 1";
+        kkm.TextAfter = "Текст 2";
+
+ 
+        const payments = new Payments();
+        payments.Cash = 40;
+        payments.ElectronicPayment = 70;
+        payments.AdvancePayment = 70;
+        payments.Credit = 70;
+        payments.CashProvision = 60;
+        kkm.Payments = payments;
+ 
+        await kkm.PrintCheck();
+        if (!kkm.Ok) throw new Error(kkm.ErrorDescription);
+    }
+ 
+    
 }
 
 const examples = new CheckSamples();
@@ -1320,6 +2074,8 @@ const definitions: ExampleDefinition[] = [
     { id: "printCheckReturn", group: GROUP, title: "Печать чека возврата", method: "POST", run: (s) => examples.printCheckReturn(s) },
     { id: "printCheckReturnAdvance", group: GROUP, title: "Печать чека возврата аванса", method: "POST", run: (s) => examples.printCheckReturnAdvance(s) },
     { id: "printCheckReturnByFpAsync", group: GROUP, title: "Асинхронная печать чека возврата по ФП", method: "POST", run: (s) => examples.printCheckReturnByFpAsync(s) },
+    { id: "checkSampleComplex", group: GROUP, title: "Комплексный чек: товар, скидка, маркировка, частичное выбытие, подарочная карта, комиссия", method: "POST", run: (s) => examples.checkSampleComplex(s) },
+    { id: "checkSampleUltimate", group: GROUP, title: "Комплексный чек со всеми поддерживаемыми реквизитами", method: "POST", run: (s) => examples.checkSampleUltimate(s) }
 ];
 
 export default definitions;

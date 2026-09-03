@@ -6,6 +6,11 @@ import {
     PrintFormBarcode,
     Picture,
     PictureAlignment,
+    PrintLineType,
+    PrintAlignment,
+    PrintFont,
+    BarcodeType,
+    PrintTemplateType,
 } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
@@ -21,27 +26,27 @@ class TemplateExamples {
     private buildItems(firstLineText: string): TemplateItem[] {
         const textItem = new TemplateItem();
         const textLine = new PrintLine();
-        textLine.Type = 1;
+        textLine.Type = PrintLineType.Text;
         textLine.Line = firstLineText;
         textLine.LineRight = "Информация";
-        textLine.Alignment = 1;
-        textLine.Font = 5;
+        textLine.Alignment = PrintAlignment.Right;
+        textLine.Font = PrintFont.H1;
         textLine.Wrap = true;
         textItem.PrintLine = textLine;
 
         const sumItem = new TemplateItem();
         const sumLine = new PrintLine();
-        sumLine.Type = 1;
+        sumLine.Type = PrintLineType.Text;
         sumLine.Line = "Сумма";
         sumLine.LineRight = "1 250,00";
-        sumLine.Alignment = 0;
-        sumLine.Font = 0;
+        sumLine.Alignment = PrintAlignment.Left;
+        sumLine.Font = PrintFont.Normal;
         sumLine.Wrap = false;
         sumItem.PrintLine = sumLine;
 
         const sepItem = new TemplateItem();
         const sepLine = new PrintLine();
-        sepLine.Type = 4;
+        sepLine.Type = PrintLineType.Separator;
         const separator = new SeparatorLine();
         separator.lineStyle = 0;
         sepLine.SeparatorLine = separator;
@@ -49,10 +54,10 @@ class TemplateExamples {
 
         const barcodeItem = new TemplateItem();
         const barcodeLine = new PrintLine();
-        barcodeLine.Type = 2;
-        barcodeLine.Alignment = 1;
+        barcodeLine.Type = PrintLineType.Barcode;
+        barcodeLine.Alignment = PrintAlignment.Right;
         const barcode = new PrintFormBarcode();
-        barcode.Type = "QR";
+        barcode.Type = BarcodeType.QR;
         barcode.Value = "https://www.rbsoft.ru/";
         barcode.PrintText = 0;
         barcode.Height = 30;
@@ -62,8 +67,8 @@ class TemplateExamples {
 
         const pictureItem = new TemplateItem();
         const pictureLine = new PrintLine();
-        pictureLine.Type = 3;
-        pictureLine.Alignment = 1;
+        pictureLine.Type = PrintLineType.Picture;
+        pictureLine.Alignment = PrintAlignment.Right;
         pictureLine.Scale = 100;
         const picture = new Picture();
         picture.PictureBase64 = SAMPLE_PICTURE_BASE64;
@@ -79,7 +84,7 @@ class TemplateExamples {
     async addTemplate({ kkm }: Sample) {
         const params = new TemplateParameters();
         params.Name = "Template32";
-        params.Type = 1;
+        params.Type = PrintTemplateType.CheckLines;
         params.TemplateItems = this.buildItems("Текст");
         kkm.TemplateParameters = params;
         await kkm.AddTemplate();
@@ -88,7 +93,7 @@ class TemplateExamples {
     async updateTemplate({ kkm }: Sample) {
         const params = new TemplateParameters();
         params.Name = "name120";
-        params.Type = 0;
+        params.Type = PrintTemplateType.Advertisement;
         params.TemplateItems = this.buildItems("Текс222т");
         kkm.TemplateParameters = params;
         await kkm.UpdateTemplate();

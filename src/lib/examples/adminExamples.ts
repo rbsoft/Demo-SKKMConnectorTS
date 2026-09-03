@@ -1,4 +1,4 @@
-import { DeviceSettings, ServiceSettings, ProxyConfig } from "skkmconnectorts";
+import { DeviceSettings, ServiceSettings, ProxyConfig, DeviceType, ConnectionMethod } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -23,9 +23,9 @@ class AdminExamples {
     private buildDeviceSettings(deviceName: string, cashierName: string, cashierVatin: string): DeviceSettings {
         const settings = new DeviceSettings();
         settings.DeviceName = deviceName;
-        settings.DeviceType = 1;
+        settings.DeviceType = DeviceType.Shtrih;
         settings.Available = true;
-        settings.MethodConnection = 0;
+        settings.MethodConnection = ConnectionMethod.Com;
         settings.PortNumber = 1;
         settings.BaudRate = 9600;
         settings.IpAddress = "192.168.0.109";

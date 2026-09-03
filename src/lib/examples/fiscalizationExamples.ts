@@ -1,4 +1,4 @@
-import { Cashier, FiscalizationParameters } from "skkmconnectorts";
+import { Cashier, FiscalizationParameters, FiscalizationReasonCode } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -21,7 +21,7 @@ class FiscalizationExamples {
         params.IsOffline = false;
         params.IsBsoSign = true;
         params.RegistrationLabelCodes = "3.1";
-        params.ReasonCode = 3;
+        params.ReasonCode = FiscalizationReasonCode.RequisitesChange;
         params.OfdName = "Тестовый ОФД";
         params.OfdVatin = "1234554321";
         params.FnsUrl = "nalog.ru";

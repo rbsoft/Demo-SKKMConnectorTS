@@ -1,4 +1,4 @@
-import { ServiceUser } from "skkmconnectorts";
+import { ServiceUser, ServiceUserRole } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -21,7 +21,7 @@ class AuthExamples {
         user.FullName = "Алексей Петров";
         user.Password = "Admin";
         user.Vatin = "222222";
-        user.Role = 1;
+        user.Role = ServiceUserRole.Employee;
         kkm.ServiceUser = user;
         await kkm.AddUser();
     }
@@ -38,7 +38,7 @@ class AuthExamples {
         user.Password = "Admin21";
         user.FullName = "Челпанов Артем";
         user.Vatin = "221431";
-        user.Role = 1;
+        user.Role = ServiceUserRole.Employee;
         kkm.ServiceUser = user;
         await kkm.UpdateUser();
     }
