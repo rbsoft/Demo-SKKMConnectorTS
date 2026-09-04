@@ -705,7 +705,7 @@ class CheckSamples {
         await kkm.PrintCheck();
     }
 
-    /** checkSample47: Комплексный чек со всеми поддерживаемыми реквизитами. */
+    /** checkSample47: Все способы электронной оплаты  */
     async checkSample47(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
@@ -949,7 +949,7 @@ class CheckSamples {
         await kkm.PrintCheck();
     }
 
-    /** checkSample64: Комплексный чек со всеми поддерживаемыми реквизитами. */
+    /** checkSample64: Комплексный чек: заголовочные реквизиты и атрибуты */
     async checkSample64(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
@@ -1351,11 +1351,7 @@ class CheckSamples {
         if (!kkm.Ok) throw new Error(kkm.ErrorDescription);
     }
 
-    /**
-     * checkSampleUltimate: Максимально комплексный чек — все 33 значения
-     * SignCalculationObject, все ставки НДС, полный набор реквизитов
-     * (агент, покупатель, атрибуты), маркировка, штрихкоды, картинка.
-     */
+    /** checkSampleUltimate: Комплексный чек: все объекты, НДС, агент, маркировка*/
     async checkSampleUltimate(sample: Sample) {
         const { kkm, deviceName, cashierName, cashierVatin } = sample;
         kkm.DeviceName = deviceName;
@@ -2049,7 +2045,7 @@ const definitions: ExampleDefinition[] = [
     { id: "checkSample44", group: GROUP, title: "Возврат с дополнительным реквизитом", method: "POST", run: (s) => examples.checkSample44(s) },
     { id: "checkSample45", group: GROUP, title: "Штрихкод без указанного типа", method: "POST", run: (s) => examples.checkSample45(s) },
     { id: "checkSample46", group: GROUP, title: "Коррекция малой суммы с распределением по нескольким видам оплаты", method: "POST", run: (s) => examples.checkSample46(s) },
-    { id: "checkSample47", group: GROUP, title: "Комплексный чек со всеми поддерживаемыми реквизитами", method: "POST", run: (s) => examples.checkSample47(s) },
+    { id: "checkSample47", group: GROUP, title: "Комплексный чек: все способы электронной оплаты", method: "POST", run: (s) => examples.checkSample47(s) },
     { id: "checkSample48", group: GROUP, title: "Данные агента в позиции", method: "POST", run: (s) => examples.checkSample48(s) },
     { id: "checkSample49", group: GROUP, title: "Подакцизный товар с указанием суммы акциза.", method: "POST", run: (s) => examples.checkSample49(s) },
     { id: "checkSample50", group: GROUP, title: "Товар со страной происхождения и номером таможенной декларации", method: "POST", run: (s) => examples.checkSample50(s) },
@@ -2065,7 +2061,7 @@ const definitions: ExampleDefinition[] = [
     { id: "checkSample61", group: GROUP, title: "100 маркированных позиций", method: "POST", run: (s) => examples.checkSample61(s) },
     { id: "checkSample62", group: GROUP, title: "128 маркированных позиций", method: "POST", run: (s) => examples.checkSample62(s) },
     { id: "checkSample63", group: GROUP, title: "Заполненный goodCodeData", method: "POST", run: (s) => examples.checkSample63(s) },
-    { id: "checkSample64", group: GROUP, title: "Комплексный чек со всеми поддерживаемыми реквизитами", method: "POST", run: (s) => examples.checkSample64(s) },
+    { id: "checkSample64", group: GROUP, title: "Комплексный чек: заголовочные реквизиты и атрибуты", method: "POST", run: (s) => examples.checkSample64(s) },
     { id: "checkSample65", group: GROUP, title: "GS1M без явного указания MarkingCode", method: "POST", run: (s) => examples.checkSample65(s) },
     { id: "checkSample66", group: GROUP, title: "Код маркировки передан без кодирования Base64", method: "POST", run: (s) => examples.checkSample66(s) },
     { id: "checkSample67", group: GROUP, title: "Единица измерения указана без кода меры количества", method: "POST", run: (s) => examples.checkSample67(s) },
@@ -2075,7 +2071,7 @@ const definitions: ExampleDefinition[] = [
     { id: "printCheckReturnAdvance", group: GROUP, title: "Печать чека возврата аванса", method: "POST", run: (s) => examples.printCheckReturnAdvance(s) },
     { id: "printCheckReturnByFpAsync", group: GROUP, title: "Асинхронная печать чека возврата по ФП", method: "POST", run: (s) => examples.printCheckReturnByFpAsync(s) },
     { id: "checkSampleComplex", group: GROUP, title: "Комплексный чек: товар, скидка, маркировка, частичное выбытие, подарочная карта, комиссия", method: "POST", run: (s) => examples.checkSampleComplex(s) },
-    { id: "checkSampleUltimate", group: GROUP, title: "Комплексный чек со всеми поддерживаемыми реквизитами", method: "POST", run: (s) => examples.checkSampleUltimate(s) }
+    { id: "checkSampleUltimate", group: GROUP, title: "Комплексный чек: все объекты, НДС, агент, маркировка", method: "POST", run: (s) => examples.checkSampleUltimate(s) }
 ];
 
 export default definitions;
