@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         await example.run(sample);
 
 
-        const documentId = sample.kkm.DocumentId || sample.kkm.FiscalResult?.docId || "";
+        const documentId = sample.kkm.DocumentId || sample.kkm.FiscalResult?.DocId || "";
 
         return NextResponse.json({ ...formatResponse(sample.kkm), documentId });
     } catch (err) {

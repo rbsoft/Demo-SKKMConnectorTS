@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
         await example.run(sample);
 
         // Аналог ShowDocumentId(kkm) — подтягиваем DocumentId для следующих GET-по-id примеров.
-        const documentId = sample.kkm.DocumentId || sample.kkm.FiscalResult?.docId || "";
+        const documentId = sample.kkm.DocumentId || sample.kkm.FiscalResult?.DocId || "";
 
         return NextResponse.json({ ...formatResponse(sample.kkm), documentId });
     } catch (err) {
