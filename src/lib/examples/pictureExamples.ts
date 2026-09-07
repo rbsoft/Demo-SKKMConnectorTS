@@ -1,4 +1,4 @@
-import { Cashier, PictureAlignment } from "skkmconnectorts";
+import { Cashier, PictureAlignment } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

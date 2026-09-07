@@ -1,4 +1,4 @@
-import { Cashier } from "skkmconnectorts";
+import { Cashier } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

@@ -11,7 +11,7 @@ import {
     PrintFont,
     BarcodeType,
     PrintTemplateType,
-} from "skkmconnectorts";
+} from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

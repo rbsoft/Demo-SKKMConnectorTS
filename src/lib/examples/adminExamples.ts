@@ -1,4 +1,4 @@
-import { DeviceSettings, ServiceSettings, ProxyConfig, DeviceType, ConnectionMethod } from "skkmconnectorts";
+import { DeviceSettings, ServiceSettings, ProxyConfig, DeviceType, ConnectionMethod } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ServerKkm } from "skkmconnectorts";
+import { SkkmConnector } from "RBSoftSkkm";
 import type { Sample } from "./sample";
 import type { ConnectionSettings } from "./connectionSettings";
 
@@ -143,12 +143,12 @@ export async function groupedExamples(): Promise<ExampleTreeNode[]> {
 
 declare global {
     // eslint-disable-next-line no-var
-    var __skkmSession: ServerKkm | undefined;
+    var __skkmSession: SkkmConnector | undefined;
 }
 
-export function getSession(): ServerKkm {
+export function getSession(): SkkmConnector {
     if (!globalThis.__skkmSession) {
-        globalThis.__skkmSession = new ServerKkm();
+        globalThis.__skkmSession = new SkkmConnector();
     }
     return globalThis.__skkmSession;
 }

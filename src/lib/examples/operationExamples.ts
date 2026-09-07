@@ -1,4 +1,4 @@
-import { CheckType } from "skkmconnectorts";
+import { CheckType } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

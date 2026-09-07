@@ -1,4 +1,4 @@
-import { ServiceUser, ServiceUserRole } from "skkmconnectorts";
+import { ServiceUser, ServiceUserRole } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

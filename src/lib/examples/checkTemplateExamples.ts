@@ -7,7 +7,7 @@ import {
     TaxSystem,
     SignMethodCalculation,
     SignCalculationObject,
-} from "skkmconnectorts";
+} from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

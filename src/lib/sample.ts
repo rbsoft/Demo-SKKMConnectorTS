@@ -1,11 +1,11 @@
-import type { ServerKkm } from "skkmconnectorts";
+import type { SkkmConnector } from "RBSoftSkkm";
 
 /**
  * Environment запроса (как переменные слева в Bruno). Хост, порт и токен
  * подставляются в сессию; касса и имя кассира — в тело запроса в коде примера.
  */
 export interface Sample {
-    kkm: ServerKkm;
+    kkm: SkkmConnector;
 
     /** Имя ККМ. */
     deviceName: string;

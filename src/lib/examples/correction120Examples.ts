@@ -1,4 +1,4 @@
-import { Cashier, CorrectionData, CorrectionTypes, FiscalLine, Payments, CheckType, TaxSystem } from "skkmconnectorts";
+import { Cashier, CorrectionData, CorrectionTypes, FiscalLine, Payments, CheckType, TaxSystem } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 import { todayIso } from "../dates";
@@ -26,8 +26,8 @@ class Correction120Examples {
         const line = new FiscalLine();
         line.Name = "Товар по коррекции";
         line.Quantity = 1;
-        line.Price = 100;
-        line.Sum = 100;
+        line.PriceWithDiscount = 100;
+        line.SumWithDiscount = 100;
         line.Tax = "20";
         kkm.Positions.push(line);
 

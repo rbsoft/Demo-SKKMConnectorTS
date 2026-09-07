@@ -1,4 +1,4 @@
-import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity, AgentType, CheckTimeZone, PictureAlignment, ElectronicPaymentMethod } from "skkmconnectorts";
+import { Cashier, Customer, FiscalLine, Payments, Agent, Vendor, TextLine, SeparatorLine, BarcodeLine, PictureLine, Marking, FractionalQuantity, Industry, ElectronicPayment, LineStyle, UserAttribute, OperationalAttribute, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity, AgentType, CheckTimeZone, PictureAlignment, ElectronicPaymentMethod } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

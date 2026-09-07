@@ -1,4 +1,4 @@
-import { Cashier, FiscalizationParameters, FiscalizationReasonCode } from "skkmconnectorts";
+import { Cashier, FiscalizationParameters, FiscalizationReasonCode } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

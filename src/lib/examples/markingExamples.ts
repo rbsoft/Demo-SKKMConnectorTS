@@ -1,4 +1,4 @@
-import { KmConfirmationType, MarkingPlannedStatus } from "skkmconnectorts";
+import { KmConfirmationType, MarkingPlannedStatus } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 

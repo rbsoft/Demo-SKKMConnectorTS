@@ -1,4 +1,4 @@
-import { Cashier, FiscalLine, Customer, Payments, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity } from "skkmconnectorts";
+import { Cashier, FiscalLine, Customer, Payments, CheckType, TaxSystem, SignMethodCalculation, SignCalculationObject, MeasureOfQuantity } from "RBSoftSkkm";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
 
@@ -14,8 +14,8 @@ class PrintCheckExamples {
         const line = new FiscalLine();
         line.Name = "Кофе американо";
         line.Quantity = 1;
-        line.Price = 150;
-        line.Sum = 150;
+        line.PriceWithDiscount = 150;
+        line.SumWithDiscount = 150;
         line.Tax = "20";
         kkm.Positions.push(line);
         kkm.Payments.Cash = 150;
@@ -87,8 +87,8 @@ class PrintCheckExamples {
         const line1 = new FiscalLine();
         line1.Name = "Бутылка с водой 1л.";
         line1.Quantity = 1;
-        line1.Price = 30;
-        line1.Sum = 30;
+        line1.PriceWithDiscount = 30;
+        line1.SumWithDiscount = 30;
         line1.DiscountSum = 0;
         line1.Department = 1;
         line1.Tax = "0";
@@ -101,8 +101,8 @@ class PrintCheckExamples {
         const line2 = new FiscalLine();
         line2.Name = "Бутылка с крышкой (пустая) 4л.";
         line2.Quantity = 1;
-        line2.Price = 30;
-        line2.Sum = 30;
+        line2.PriceWithDiscount = 30;
+        line2.SumWithDiscount = 30;
         line2.DiscountSum = 0;
         line2.Department = 1;
         line2.Tax = "20";
