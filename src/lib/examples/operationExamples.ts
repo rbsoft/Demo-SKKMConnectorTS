@@ -1,7 +1,6 @@
 import { CheckType } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
-import { daysAgoIso, todayIso } from "../dates";
 
 const GROUP = "Работа с ККМ|Операции";
 
@@ -39,8 +38,6 @@ class OperationExamples {
     }
 
     async getOperationList({ kkm }: Sample) {
-        kkm.ShiftsFrom = daysAgoIso(7);
-        kkm.ShiftsTo = todayIso();
         await kkm.GetOperationList();
     }
 }

@@ -158,6 +158,8 @@ export function applyConnection(connection: ConnectionSettings): Sample {
     session.Host = connection.host.trim();
     session.Port = connection.port;
     session.Token = connection.token.trim();
+    session.ShiftsFrom = connection.shiftsFrom.trim();
+    session.ShiftsTo = connection.shiftsTo.trim();
 
     return {
         kkm: session,

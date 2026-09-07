@@ -7,6 +7,14 @@ export interface ConnectionSettings {
     cashier: string;
     cashierVatin: string;
     documentId: string;
+    shiftsFrom: string;
+    shiftsTo: string;
+}
+
+function daysAgoIso(days: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    return d.toISOString().slice(0, 10);
 }
 
 export const CONNECTION_HINTS = {
@@ -16,6 +24,8 @@ export const CONNECTION_HINTS = {
     device: "Emu",
     cashier: "Иванов А.И.",
     cashierVatin: "500100732259",
+    shiftsFrom: daysAgoIso(7),
+    shiftsTo: daysAgoIso(0),
 } as const;
 
 export function validateConnection(

@@ -16,6 +16,14 @@ const FIELDS: {
     { key: "documentId", placeholder: "Id документа (Guid)" },
 ];
 
+const DATE_FIELDS: {
+    key: keyof ConnectionSettings;
+    placeholder: string;
+}[] = [
+    { key: "shiftsFrom", placeholder: "С (yyyy-MM-dd)" },
+    { key: "shiftsTo", placeholder: "По (yyyy-MM-dd)" },
+];
+
 export function ConnectionPanel({
     value,
     onChange,
@@ -46,6 +54,19 @@ export function ConnectionPanel({
                     className="w-full rounded border border-[#2c2c32] bg-[#1b1b1f] px-2.5 py-1.5 text-[13px] text-[#e4e4e7] placeholder:text-[#5c5c66] outline-none focus:border-[#3f8f53]"
                 />
             ))}
+            <div className="grid grid-cols-2 gap-2">
+                {DATE_FIELDS.map((field) => (
+                    <input
+                        key={field.key}
+                        type="date"
+                        value={value[field.key]}
+                        placeholder={field.placeholder}
+                        title={field.placeholder}
+                        onChange={(e) => onChange({ ...value, [field.key]: e.target.value })}
+                        className="w-full rounded border border-[#2c2c32] bg-[#1b1b1f] px-2.5 py-1.5 text-[13px] text-[#e4e4e7] placeholder:text-[#5c5c66] outline-none focus:border-[#3f8f53]"
+                    />
+                ))}
+            </div>
         </div>
     );
 }

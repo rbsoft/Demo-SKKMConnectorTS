@@ -1,7 +1,6 @@
 import { Cashier } from "skkmconnectorts";
 import type { ExampleDefinition } from "../exampleHost";
 import type { Sample } from "../sample";
-import { daysAgoIso, todayIso } from "../dates";
 
 const SHIFT_GROUP = "Работа с ККМ|Кассовые смены";
 const REPORTS_GROUP = "Работа с ККМ|Отчеты";
@@ -49,8 +48,6 @@ class ShiftExamples {
 
     async getOpenShiftList({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
-        kkm.ShiftsFrom = daysAgoIso(7);
-        kkm.ShiftsTo = todayIso();
         await kkm.GetOpenShiftList();
     }
 
@@ -62,22 +59,16 @@ class ShiftExamples {
 
     async getReportSettlementList({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
-        kkm.ShiftsFrom = daysAgoIso(7);
-        kkm.ShiftsTo = todayIso();
         await kkm.GetReportSettlementList();
     }
 
     async getReportXList({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
-        kkm.ShiftsFrom = daysAgoIso(7);
-        kkm.ShiftsTo = todayIso();
         await kkm.GetReportXList();
     }
 
     async shiftList({ kkm, deviceName }: Sample) {
         kkm.DeviceName = deviceName;
-        kkm.ShiftsFrom = daysAgoIso(7);
-        kkm.ShiftsTo = todayIso();
         await kkm.GetShiftList();
     }
 

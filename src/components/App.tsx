@@ -12,6 +12,12 @@ import { ResponsePanel } from "./ResponsePanel";
 
 const STORAGE_KEY = "skkm-demo-connection";
 
+function daysAgoIso(days: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    return d.toISOString().slice(0, 10);
+}
+
 const DEFAULT_CONNECTION: ConnectionSettings = {
     host: "localhost",
     port: 4398,
@@ -20,6 +26,8 @@ const DEFAULT_CONNECTION: ConnectionSettings = {
     cashier: "Иванов А.И.",
     cashierVatin: "500100732259",
     documentId: "",
+    shiftsFrom: daysAgoIso(7),
+    shiftsTo: daysAgoIso(0),
 };
 
 type Status = "idle" | "running" | "ok" | "error";
