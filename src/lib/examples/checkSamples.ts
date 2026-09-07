@@ -388,20 +388,1313 @@ class CheckSamples {
         await kkm.PrintCheck();
     }
 
-    /** checkSample29: 100 позиций. */
+        /** checkSample29: 100 позиций. */
     async checkSample29(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        const names = ["Вода 1л.", "Хлеб", "Молоко 1л.", "Сок 1л."];
-        for (let i = 0; i < 100; i++) {
+        {
             const line = new FiscalLine();
-            line.Name = names[i % names.length]!;
-            line.Quantity = 1; line.PriceWithDiscount = 1; line.SumWithDiscount = 1;
-            line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.Goods ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
             kkm.Positions.push(line);
         }
-        const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Вода 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Хлеб";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Сок 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.Goods;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            kkm.Positions.push(line);
+        }
+        const payments = new Payments();
+        payments.Cash = 100;
+        kkm.Payments = payments;
         await kkm.PrintCheck();
     }
 
@@ -895,37 +2188,3671 @@ class CheckSamples {
         await kkm.PrintCheck();
     }
 
-    /** checkSample61: 100 маркированных позиций. */
+            /** checkSample61: 100 маркированных позиций. */
     async checkSample61(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        for (let i = 1; i <= 100; i++) {
+        {
             const line = new FiscalLine();
-            line.Name = "Молоко 1л."; line.Quantity = 1; line.PriceWithDiscount = 1; line.SumWithDiscount = 1;
-            line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
-            const marking = new Marking(); marking.MarkingCode = this.fakeMarkingCode(i);
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwMTIxUzAwMDAwMR05M1RFU1Q=";
             line.GoodCodeData = marking;
             kkm.Positions.push(line);
         }
-        const payments = new Payments(); payments.Cash = 100; kkm.Payments = payments;
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwMjIxUzAwMDAwMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwMzIxUzAwMDAwMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwNDIxUzAwMDAwNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwNTIxUzAwMDAwNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwNjIxUzAwMDAwNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwNzIxUzAwMDAwNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwODIxUzAwMDAwOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAwOTIxUzAwMDAwOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxMDIxUzAwMDAxMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxMTIxUzAwMDAxMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxMjIxUzAwMDAxMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxMzIxUzAwMDAxMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxNDIxUzAwMDAxNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxNTIxUzAwMDAxNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxNjIxUzAwMDAxNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxNzIxUzAwMDAxNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxODIxUzAwMDAxOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAxOTIxUzAwMDAxOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyMDIxUzAwMDAyMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyMTIxUzAwMDAyMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyMjIxUzAwMDAyMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyMzIxUzAwMDAyMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyNDIxUzAwMDAyNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyNTIxUzAwMDAyNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyNjIxUzAwMDAyNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyNzIxUzAwMDAyNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyODIxUzAwMDAyOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAyOTIxUzAwMDAyOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzMDIxUzAwMDAzMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzMTIxUzAwMDAzMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzMjIxUzAwMDAzMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzMzIxUzAwMDAzMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzNDIxUzAwMDAzNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzNTIxUzAwMDAzNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzNjIxUzAwMDAzNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzNzIxUzAwMDAzNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzODIxUzAwMDAzOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDAzOTIxUzAwMDAzOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0MDIxUzAwMDA0MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0MTIxUzAwMDA0MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0MjIxUzAwMDA0Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0MzIxUzAwMDA0Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0NDIxUzAwMDA0NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0NTIxUzAwMDA0NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0NjIxUzAwMDA0Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0NzIxUzAwMDA0Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0ODIxUzAwMDA0OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA0OTIxUzAwMDA0OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1MDIxUzAwMDA1MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1MTIxUzAwMDA1MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1MjIxUzAwMDA1Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1MzIxUzAwMDA1Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1NDIxUzAwMDA1NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1NTIxUzAwMDA1NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1NjIxUzAwMDA1Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1NzIxUzAwMDA1Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1ODIxUzAwMDA1OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA1OTIxUzAwMDA1OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2MDIxUzAwMDA2MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2MTIxUzAwMDA2MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2MjIxUzAwMDA2Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2MzIxUzAwMDA2Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2NDIxUzAwMDA2NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2NTIxUzAwMDA2NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2NjIxUzAwMDA2Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2NzIxUzAwMDA2Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2ODIxUzAwMDA2OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA2OTIxUzAwMDA2OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3MDIxUzAwMDA3MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3MTIxUzAwMDA3MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3MjIxUzAwMDA3Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3MzIxUzAwMDA3Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3NDIxUzAwMDA3NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3NTIxUzAwMDA3NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3NjIxUzAwMDA3Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3NzIxUzAwMDA3Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3ODIxUzAwMDA3OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA3OTIxUzAwMDA3OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4MDIxUzAwMDA4MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4MTIxUzAwMDA4MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4MjIxUzAwMDA4Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4MzIxUzAwMDA4Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4NDIxUzAwMDA4NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4NTIxUzAwMDA4NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4NjIxUzAwMDA4Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4NzIxUzAwMDA4Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4ODIxUzAwMDA4OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA4OTIxUzAwMDA4OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5MDIxUzAwMDA5MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5MTIxUzAwMDA5MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5MjIxUzAwMDA5Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5MzIxUzAwMDA5Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5NDIxUzAwMDA5NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5NTIxUzAwMDA5NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5NjIxUzAwMDA5Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5NzIxUzAwMDA5Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5ODIxUzAwMDA5OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDA5OTIxUzAwMDA5OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDEwMDIxUzAwMDEwMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        const payments = new Payments();
+        payments.Cash = 100;
+        kkm.Payments = payments;
         await kkm.PrintCheck();
     }
 
-    /** checkSample62: 128 маркированных позиций. */
+        /** checkSample62: 128 маркированных позиций. */
     async checkSample62(sample: Sample) {
         this.base(sample, 1, 0);
         const { kkm } = sample;
-        for (let i = 1; i <= 128; i++) {
+        {
             const line = new FiscalLine();
-            line.Name = "Молоко 1л."; line.Quantity = 1; line.PriceWithDiscount = 1; line.SumWithDiscount = 1;
-            line.Tax = "none"; line.TaxSum = 0;
-            line.SignMethodCalculation = SignMethodCalculation.FullPayment; line.SignCalculationObject = SignCalculationObject.ТМ; line.MeasureOfQuantity = MeasureOfQuantity.Piece;
-            const marking = new Marking(); marking.MarkingCode = this.fakeMarkingCode(i);
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwMDIxUzAwMDIwMB05M1RFU1Q=";
             line.GoodCodeData = marking;
             kkm.Positions.push(line);
         }
-        const payments = new Payments(); payments.Cash = 128; kkm.Payments = payments;
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwMTIxUzAwMDIwMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwMjIxUzAwMDIwMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwMzIxUzAwMDIwMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwNDIxUzAwMDIwNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwNTIxUzAwMDIwNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwNjIxUzAwMDIwNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwNzIxUzAwMDIwNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwODIxUzAwMDIwOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIwOTIxUzAwMDIwOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxMDIxUzAwMDIxMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxMTIxUzAwMDIxMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxMjIxUzAwMDIxMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxMzIxUzAwMDIxMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxNDIxUzAwMDIxNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxNTIxUzAwMDIxNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxNjIxUzAwMDIxNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxNzIxUzAwMDIxNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxODIxUzAwMDIxOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIxOTIxUzAwMDIxOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyMDIxUzAwMDIyMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyMTIxUzAwMDIyMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyMjIxUzAwMDIyMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyMzIxUzAwMDIyMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyNDIxUzAwMDIyNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyNTIxUzAwMDIyNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyNjIxUzAwMDIyNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyNzIxUzAwMDIyNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyODIxUzAwMDIyOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIyOTIxUzAwMDIyOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzMDIxUzAwMDIzMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzMTIxUzAwMDIzMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzMjIxUzAwMDIzMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzMzIxUzAwMDIzMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzNDIxUzAwMDIzNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzNTIxUzAwMDIzNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzNjIxUzAwMDIzNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzNzIxUzAwMDIzNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzODIxUzAwMDIzOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDIzOTIxUzAwMDIzOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0MDIxUzAwMDI0MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0MTIxUzAwMDI0MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0MjIxUzAwMDI0Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0MzIxUzAwMDI0Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0NDIxUzAwMDI0NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0NTIxUzAwMDI0NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0NjIxUzAwMDI0Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0NzIxUzAwMDI0Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0ODIxUzAwMDI0OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI0OTIxUzAwMDI0OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1MDIxUzAwMDI1MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1MTIxUzAwMDI1MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1MjIxUzAwMDI1Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1MzIxUzAwMDI1Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1NDIxUzAwMDI1NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1NTIxUzAwMDI1NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1NjIxUzAwMDI1Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1NzIxUzAwMDI1Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1ODIxUzAwMDI1OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI1OTIxUzAwMDI1OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2MDIxUzAwMDI2MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2MTIxUzAwMDI2MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2MjIxUzAwMDI2Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2MzIxUzAwMDI2Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2NDIxUzAwMDI2NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2NTIxUzAwMDI2NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2NjIxUzAwMDI2Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2NzIxUzAwMDI2Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2ODIxUzAwMDI2OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI2OTIxUzAwMDI2OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3MDIxUzAwMDI3MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3MTIxUzAwMDI3MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3MjIxUzAwMDI3Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3MzIxUzAwMDI3Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3NDIxUzAwMDI3NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3NTIxUzAwMDI3NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3NjIxUzAwMDI3Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3NzIxUzAwMDI3Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3ODIxUzAwMDI3OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI3OTIxUzAwMDI3OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4MDIxUzAwMDI4MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4MTIxUzAwMDI4MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4MjIxUzAwMDI4Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4MzIxUzAwMDI4Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4NDIxUzAwMDI4NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4NTIxUzAwMDI4NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4NjIxUzAwMDI4Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4NzIxUzAwMDI4Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4ODIxUzAwMDI4OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI4OTIxUzAwMDI4OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5MDIxUzAwMDI5MB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5MTIxUzAwMDI5MR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5MjIxUzAwMDI5Mh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5MzIxUzAwMDI5Mx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5NDIxUzAwMDI5NB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5NTIxUzAwMDI5NR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5NjIxUzAwMDI5Nh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5NzIxUzAwMDI5Nx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5ODIxUzAwMDI5OB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDI5OTIxUzAwMDI5OR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwMDIxUzAwMDMwMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwMTIxUzAwMDMwMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwMjIxUzAwMDMwMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwMzIxUzAwMDMwMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwNDIxUzAwMDMwNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwNTIxUzAwMDMwNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwNjIxUzAwMDMwNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwNzIxUzAwMDMwNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwODIxUzAwMDMwOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMwOTIxUzAwMDMwOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxMDIxUzAwMDMxMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxMTIxUzAwMDMxMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxMjIxUzAwMDMxMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxMzIxUzAwMDMxMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxNDIxUzAwMDMxNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxNTIxUzAwMDMxNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxNjIxUzAwMDMxNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxNzIxUzAwMDMxNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxODIxUzAwMDMxOB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMxOTIxUzAwMDMxOR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyMDIxUzAwMDMyMB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyMTIxUzAwMDMyMR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyMjIxUzAwMDMyMh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyMzIxUzAwMDMyMx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyNDIxUzAwMDMyNB05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyNTIxUzAwMDMyNR05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyNjIxUzAwMDMyNh05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        {
+            const line = new FiscalLine();
+            line.Name = "Молоко 1л.";
+            line.Quantity = 1;
+            line.PriceWithDiscount = 1;
+            line.SumWithDiscount = 1;
+            line.Tax = "none";
+            line.TaxSum = 0;
+            line.SignMethodCalculation = SignMethodCalculation.FullPayment;
+            line.SignCalculationObject = SignCalculationObject.ТМ;
+            line.MeasureOfQuantity = MeasureOfQuantity.Piece;
+            const marking = new Marking();
+            marking.MarkingCode = "MDEwNDYwMDAwMDAwMDMyNzIxUzAwMDMyNx05M1RFU1Q=";
+            line.GoodCodeData = marking;
+            kkm.Positions.push(line);
+        }
+        const payments = new Payments();
+        payments.Cash = 128;
+        kkm.Payments = payments;
         await kkm.PrintCheck();
     }
 

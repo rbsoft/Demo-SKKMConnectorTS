@@ -33,8 +33,8 @@ class CheckTemplateExamples {
         const line = new FiscalLine();
         line.Name = "Товар";
         line.Quantity = 1;
-        line.Price = 101;
-        line.Sum = 101;
+        line.PriceWithDiscount = 101;
+        line.SumWithDiscount = 101;
         line.Tax = "0";
         line.SignMethodCalculation = SignMethodCalculation.FullPayment;
         line.SignCalculationObject = SignCalculationObject.ТМ;
@@ -62,8 +62,8 @@ class CheckTemplateExamples {
         const line = new FiscalLine();
         line.Name = "Товар1";
         line.Quantity = 1;
-        line.Price = 12;
-        line.Sum = 12;
+        line.PriceWithDiscount = 12;
+        line.SumWithDiscount = 12;
         line.Tax = "0";
         line.SignMethodCalculation = SignMethodCalculation.FullPayment;
         line.SignCalculationObject = SignCalculationObject.ТМ;
