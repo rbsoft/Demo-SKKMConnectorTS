@@ -56,7 +56,7 @@
  
 1. Убедитесь, что `.tgz`-пакет собран (если его ещё нет — соберите коннектор:
    `npm run build && npm pack` в папке `vendor/RBSoftSkkm`, см.
-   [README коннектора](https://github.com/sodiUmU/SKKMConnector/blob/main/README.md)).
+   [README коннектора](https://github.com/rbsoft03/SKKMConnectorTS)).
 2. Установите зависимости и запустите:
 ```bash
 npm install
@@ -69,7 +69,7 @@ npm run dev
  
 ## Настройка подключения
  
-В левой панели задаётся подключение — те же параметры, что у `SkkmConnector`.
+В левой панели задаётся подключение — те же параметры, что у `ServerKkm`.
 
 ![connection_1](images/connection_1.png)
 
