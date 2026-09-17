@@ -67,7 +67,7 @@ class PrintCheckExamples {
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.PaymentType = CheckType.Sale;
-        kkm.TaxVariant = TaxSystem.ЕНВД;
+        kkm.TaxVariant = TaxSystem.ENVD;
         kkm.Electronically = false;
 
         const customer = new Customer();

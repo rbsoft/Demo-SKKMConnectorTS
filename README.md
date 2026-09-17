@@ -109,7 +109,7 @@ class CheckSamples {
         kkm.Cashier = { Name: cashierName, Vatin: cashierVatin } as Cashier;
         kkm.NewRequest();
         kkm.PaymentType = CheckType.Sale;
-        kkm.TaxVariant = TaxSystem.ЕНВД;
+        kkm.TaxVariant = TaxSystem.ENVD;
  
         const line = new FiscalLine();
         line.Name = "Бутылка с водой 1л.";

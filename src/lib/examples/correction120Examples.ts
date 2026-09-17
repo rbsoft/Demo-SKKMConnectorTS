@@ -15,7 +15,7 @@ class Correction120Examples {
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.PaymentType = paymentType;
-        kkm.TaxVariant = TaxSystem.ОСН;
+        kkm.TaxVariant = TaxSystem.OSN;
 
         const correctionData = new CorrectionData();
         correctionData.Type = CorrectionTypes.Самостоятельно;

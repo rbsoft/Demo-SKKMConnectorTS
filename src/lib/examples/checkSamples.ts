@@ -6042,7 +6042,7 @@ class CheckSamples {
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.PaymentType = CheckType.SaleReturn;
-        kkm.TaxVariant = TaxSystem.УСН;
+        kkm.TaxVariant = TaxSystem.USN;
 
         const customer = new Customer();
         customer.Info = "ООО 'Рога и Копыта'";
@@ -6095,7 +6095,7 @@ class CheckSamples {
         kkm.NewRequest();
         kkm.Electronically = false;
         kkm.PaymentType = CheckType.SaleReturn;
-        kkm.TaxVariant = TaxSystem.УСНД_Р;
+        kkm.TaxVariant = TaxSystem.USND_R;
 
         const customer = new Customer();
         customer.Info = "ООО 'Рога и Копыта'";
@@ -6136,7 +6136,7 @@ class CheckSamples {
         kkm.Cashier = cashier;
         kkm.NewRequest();
         kkm.PaymentType = CheckType.SaleReturn;
-        kkm.TaxVariant = TaxSystem.ОСН;
+        kkm.TaxVariant = TaxSystem.OSN;
         kkm.Electronically = false;
         kkm.AdditionalAttribute = "1775661887";
 
@@ -6284,7 +6284,7 @@ class CheckSamples {
         kkm.DeviceName = deviceName;
         kkm.NewRequest();
         kkm.PaymentType = CheckType.Sale;
-        kkm.TaxVariant = TaxSystem.ОСН;
+        kkm.TaxVariant = TaxSystem.OSN;
  
         const cashier = new Cashier();
         cashier.Name = cashierName;

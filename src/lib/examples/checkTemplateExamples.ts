@@ -22,7 +22,7 @@ class CheckTemplateExamples {
         payments.Cash = 101;
         const document = new CheckTemplateDocument();
         document.PaymentType = CheckType.Sale;
-        document.TaxVariant = TaxSystem.ОСН;
+        document.TaxVariant = TaxSystem.OSN;
         document.Payments = payments;
 
         const params = new CheckTemplateParameters();
@@ -51,7 +51,7 @@ class CheckTemplateExamples {
         payments.Cash = 12;
         const document = new CheckTemplateDocument();
         document.PaymentType = CheckType.Sale;
-        document.TaxVariant = TaxSystem.ОСН;
+        document.TaxVariant = TaxSystem.OSN;
         document.Payments = payments;
 
         const params = new CheckTemplateParameters();
