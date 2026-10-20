@@ -56,7 +56,7 @@
  
 1. Убедитесь, что `.tgz`-пакет собран (если его ещё нет — соберите коннектор:
    `npm run build && npm pack` в папке `vendor/RBSoftSkkm`, см.
-   [README коннектора](https://github.com/rbsoft03/SKKMConnectorTS)).
+   [README коннектора](https://github.com/rbsoft/SKKMConnectorTS)).
 2. Установите зависимости и запустите:
 ```bash
 npm install
