@@ -64,25 +64,6 @@
 
 ```powershell
 cd skkm-demo-next
-=======
- 
-## Запуск
- 
-Приложение ссылается на локальный пакет `RBSoftSkkm` через `file:`-путь
-в `package.json`:
- 
-```json
-"dependencies": {
-  "RBSoftSkkm": "file:vendor/RBSoftSkkm/RBSoftSkkm-1.0.0.tgz"
-}
-```
- 
-1. Убедитесь, что `.tgz`-пакет собран (если его ещё нет — соберите коннектор:
-   `npm run build && npm pack` в папке `vendor/RBSoftSkkm`, см.
-   [README коннектора](https://github.com/rbsoft/SKKMConnectorTS)).
-2. Установите зависимости и запустите:
-```bash
->>>>>>> 331aa40c2ac322b458fcdbeeb1dff7c0bfe03fd2
 npm install
 npm run dev
 ```
