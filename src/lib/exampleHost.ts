@@ -1,171 +1,284 @@
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
-import { SkkmConnector } from "RBSoftSkkm";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { format } from "node:util";
+import type { SkkmConnector } from "RBSoftSkkm";
 import type { Sample } from "./sample";
-import type { ConnectionSettings } from "./connectionSettings";
+import { connectorMethod, extractDisplayBody, rawExampleText } from "./exampleSource";
+import { EXAMPLE_CLASSES, type SampleClass } from "./examples";
 
-export const GROUP_ORDER = [
-    "Авторизация",
-    "Служебные",
-    "Администрирование|ККТ",
-    "Администрирование|Служба",
-    "Работа с ККМ|Кассовые смены",
-    "Работа с ККМ|Отчеты",
-    "Работа с ККМ|Печать чеков",
-    "Работа с ККМ|Печать чеков|Примеры чеков",
-    "Работа с ККМ|Корректировочные чеки",
-    "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.0.5",
-    "Работа с ККМ|Корректировочные чеки|Корректировки ФФД 1.2",
-    "Работа с ККМ|Денежный ящик",
-    "Работа с ККМ|Нефискальные чеки",
-    "Работа с ККМ|Нефискальные чеки|Рекламные чеки",
-    "Работа с ККМ|Нефискальные чеки|Работа с картинками",
-    "Работа с ККМ|Очередь",
-    "Работа с ККМ|Работа с маркировкой",
-    "Работа с ККМ|Фискализация",
-    "Работа с ККМ|Шаблоны чека",
-    "Работа с ККМ|Операции",
-];
+const ROOT_ORDER = ["Авторизация", "Служебные", "Администрирование", "Работа с ККМ"];
 
-export interface ExampleDefinition {
+const FOLDER_ORDER: Record<string, number> = {
+    "ККТ": 0,
+    "Служба": 1,
+    "Кассовые смены": 0,
+    "Отчеты": 1,
+    "Печать чеков": 2,
+    "Примеры чеков": 0,
+    "Корректировочные чеки": 3,
+    "Корректировки ФФД 1.0.5": 0,
+    "Корректировки ФФД 1.2": 1,
+    "Денежный ящик": 4,
+    "Нефискальные чеки": 5,
+    "Очередь": 6,
+    "Работа с маркировкой": 7,
+};
+
+const PANEL_FIELDS = [
+    "cashierName",
+    "cashierVatin",
+    "documentId",
+    "fromDate",
+    "toDate",
+    "filePath",
+    "pool",
+    "checkNumber",
+    "cashAmount",
+    "guid",
+    "confirmationType",
+    "codes",
+    "shiftNumber",
+    "isProcessed",
+    "markingCode",
+    "markingQuantity",
+    "measureOfQuantity",
+    "fractionalQuantityNumerator",
+    "fractionalQuantityDenominator",
+    "plannedStatus",
+    "notSendToServer",
+    "waitForResult",
+] as const;
+
+export interface ExampleItemDto {
     id: string;
-    group: string;
+    groupPath: string[];
     title: string;
-    needDevice?: boolean;
-    needDocumentId?: boolean;
-    method: "GET" | "POST" | "PUT" | "DELETE";
-    run: (sample: Sample) => Promise<void>;
+    methodName: string;
+    documentIdOptional: boolean;
+    guidOptional: boolean;
+    sortOrder: number;
+    fields: string[];
 }
 
-function isExampleDefinition(value: unknown): value is ExampleDefinition {
-    return (
-        typeof value === "object" &&
-        value !== null &&
-        "id" in value &&
-        "run" in value &&
-        typeof (value as ExampleDefinition).run === "function"
-    );
+export interface ExampleItem extends ExampleItemDto {
+    fieldSet: Set<string>;
+    instance: Sample;
+    uses(field: string): boolean;
+    run(): Promise<SkkmConnector>;
 }
 
-let cachedExamples: ExampleDefinition[] | null = null;
+export interface ExampleTreeNodeDto {
+    title: string;
+    item?: ExampleItemDto;
+    children: ExampleTreeNodeDto[];
+}
 
-export async function loadExamples(): Promise<ExampleDefinition[]> {
-    if (cachedExamples) return cachedExamples;
+interface InternalTreeNode {
+    title: string;
+    item?: ExampleItem;
+    children: InternalTreeNode[];
+}
 
-    const dir = join(process.cwd(), "src", "lib", "examples");
-    const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
+function indexOfRoot(title: string): number {
+    const idx = ROOT_ORDER.indexOf(title);
+    return idx < 0 ? Number.MAX_SAFE_INTEGER : idx;
+}
 
-    const examples: ExampleDefinition[] = [];
-    for (const file of files) {
-        const name = file.replace(/\.ts$/, "");
-        const mod: unknown = await import(`./examples/${name}`);
-        const exported = (mod as { default?: unknown }).default;
+function compareOrdinal(a: string, b: string): number {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
 
-        if (Array.isArray(exported)) {
-            for (const item of exported) {
-                if (isExampleDefinition(item)) examples.push(item);
-            }
-        } else if (isExampleDefinition(exported)) {
-            examples.push(exported);
+function fromSampleClass(cls: SampleClass): ExampleItem {
+    const className = cls.ClassName ?? cls.name;
+    const raw = rawExampleText(className) ?? "";
+    const body = raw ? extractDisplayBody(raw) : "";
+
+    const fieldSet = new Set<string>();
+    for (const field of PANEL_FIELDS) {
+        const re = new RegExp(`(?<![.\\w])${field}\\b`);
+        if (re.test(body)) {
+            fieldSet.add(field);
         }
     }
-
-    cachedExamples = examples;
-    return examples;
-}
-
-export async function findExample(id: string): Promise<ExampleDefinition | undefined> {
-    const examples = await loadExamples();
-    return examples.find((e) => e.id === id);
-}
-
-export interface ExampleTreeNode {
-    title: string;
-    items: { id: string; title: string; method: "GET" | "POST" | "PUT" | "DELETE" }[];
-    children: ExampleTreeNode[];
-}
-
-function orderIndex(path: string): number {
-    const idx = GROUP_ORDER.indexOf(path);
-    return idx < 0 ? GROUP_ORDER.length : idx;
-}
-
-
-export async function groupedExamples(): Promise<ExampleTreeNode[]> {
-    const examples = await loadExamples();
-
-    const nodes = new Map<string, ExampleTreeNode>();
-    const childPaths = new Map<string, Set<string>>();
-    const roots: string[] = [];
-
-    function ensureNode(path: string): ExampleTreeNode {
-        let node = nodes.get(path);
-        if (!node) {
-            const segments = path.split("|");
-            node = { title: segments[segments.length - 1]!, items: [], children: [] };
-            nodes.set(path, node);
-
-            const parentPath = segments.slice(0, -1).join("|");
-            if (parentPath) {
-                ensureNode(parentPath);
-                const set = childPaths.get(parentPath) ?? new Set<string>();
-                set.add(path);
-                childPaths.set(parentPath, set);
-            } else if (!roots.includes(path)) {
-                roots.push(path);
-            }
-        }
-        return node;
+    if (cls.NeedGuid === true) {
+        fieldSet.add("guid");
     }
 
-    for (const example of examples) {
-        const node = ensureNode(example.group);
-        node.items.push({ id: example.id, title: example.title, method: example.method });
-    }
+    const groupRaw = cls.GroupPath ?? "Прочее";
+    const groupPath = groupRaw
+        .split("|")
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
 
-    function build(path: string): ExampleTreeNode {
-        const node = nodes.get(path)!;
-        const childList = [...(childPaths.get(path) ?? [])]
-            .sort((a, b) => orderIndex(a) - orderIndex(b) || a.localeCompare(b, "ru"))
-            .map((childPath) => build(childPath));
-        return {
-            title: node.title,
-            items: [...node.items].sort((a, b) => a.title.localeCompare(b.title, "ru")),
-            children: childList,
-        };
-    }
-
-    return roots
-        .sort((a, b) => orderIndex(a) - orderIndex(b) || a.localeCompare(b, "ru"))
-        .map((path) => build(path));
-}
-
-
-declare global {
-    // eslint-disable-next-line no-var
-    var __skkmSession: SkkmConnector | undefined;
-}
-
-export function getSession(): SkkmConnector {
-    if (!globalThis.__skkmSession) {
-        globalThis.__skkmSession = new SkkmConnector();
-    }
-    return globalThis.__skkmSession;
-}
-
-export function applyConnection(connection: ConnectionSettings): Sample {
-    const session = getSession();
-    session.Host = connection.host.trim();
-    session.Port = connection.port;
-    session.Token = connection.token.trim();
-    session.ShiftsFrom = connection.shiftsFrom.trim();
-    session.ShiftsTo = connection.shiftsTo.trim();
+    const instance = new cls();
+    const methodName = connectorMethod(className, className);
+    const sortOrder = typeof cls.SortOrder === "number" ? cls.SortOrder : Number.MAX_SAFE_INTEGER;
+    const documentIdOptional = cls.DocumentIdOptional === true;
+    const guidOptional = cls.GuidOptional === true;
+    const title = cls.Title ?? className;
 
     return {
-        kkm: session,
-        deviceName: connection.device.trim(),
-        cashierName: connection.cashier.trim(),
-        cashierVatin: connection.cashierVatin.trim(),
-        documentId: connection.documentId.trim(),
+        id: className,
+        groupPath,
+        title,
+        methodName,
+        documentIdOptional,
+        guidOptional,
+        sortOrder,
+        fields: [...fieldSet],
+        fieldSet,
+        instance,
+        uses(field: string) {
+            return fieldSet.has(field);
+        },
+        run() {
+            return instance.run();
+        },
+    };
+}
+
+function getOrCreateRootFolder(roots: Map<string, InternalTreeNode>, title: string): InternalTreeNode {
+    let node = roots.get(title);
+    if (!node) {
+        node = { title, children: [] };
+        roots.set(title, node);
+    }
+    return node;
+}
+
+function getOrCreateChildFolder(parent: InternalTreeNode, title: string): InternalTreeNode {
+    let node = parent.children.find((c) => !c.item && c.title === title);
+    if (!node) {
+        node = { title, children: [] };
+        parent.children.push(node);
+    }
+    return node;
+}
+
+function sortTreeNode(node: InternalTreeNode): InternalTreeNode {
+    node.children.sort((a, b) => {
+        if (!a.item && !b.item) {
+            const oa = FOLDER_ORDER[a.title] ?? Number.MAX_SAFE_INTEGER;
+            const ob = FOLDER_ORDER[b.title] ?? Number.MAX_SAFE_INTEGER;
+            return oa - ob || compareOrdinal(a.title, b.title);
+        }
+        if (!a.item) return -1;
+        if (!b.item) return 1;
+        const byOrder = a.item.sortOrder - b.item.sortOrder;
+        return byOrder !== 0 ? byOrder : compareOrdinal(a.title, b.title);
+    });
+
+    for (const child of node.children) {
+        if (!child.item) sortTreeNode(child);
+    }
+    return node;
+}
+
+function toDto(node: InternalTreeNode): ExampleTreeNodeDto {
+    if (node.item) {
+        const {
+            id,
+            groupPath,
+            title,
+            methodName,
+            documentIdOptional,
+            guidOptional,
+            sortOrder,
+            fields,
+        } = node.item;
+        return {
+            title: node.title,
+            item: {
+                id,
+                groupPath,
+                title,
+                methodName,
+                documentIdOptional,
+                guidOptional,
+                sortOrder,
+                fields,
+            },
+            children: [],
+        };
+    }
+    return {
+        title: node.title,
+        children: node.children.map(toDto),
+    };
+}
+
+let cachedItems: Map<string, ExampleItem> | null = null;
+let cachedTree: ExampleTreeNodeDto[] | null = null;
+
+function ensureLoaded(): { items: Map<string, ExampleItem>; tree: ExampleTreeNodeDto[] } {
+    if (cachedItems && cachedTree) {
+        return { items: cachedItems, tree: cachedTree };
+    }
+
+    const items = new Map<string, ExampleItem>();
+    const roots = new Map<string, InternalTreeNode>();
+
+    for (const cls of EXAMPLE_CLASSES) {
+        const item = fromSampleClass(cls);
+        items.set(item.id, item);
+
+        const path = item.groupPath.length === 0 ? ["Прочее"] : item.groupPath;
+        let folder = getOrCreateRootFolder(roots, path[0]!);
+        for (let i = 1; i < path.length; i++) {
+            folder = getOrCreateChildFolder(folder, path[i]!);
+        }
+        folder.children.push({ title: item.title, item, children: [] });
+    }
+
+    const sortedRoots = [...roots.values()]
+        .sort((a, b) => indexOfRoot(a.title) - indexOfRoot(b.title) || compareOrdinal(a.title, b.title))
+        .map(sortTreeNode);
+
+    cachedItems = items;
+    cachedTree = sortedRoots.map(toDto);
+    return { items, tree: cachedTree };
+}
+
+export function getExamplesTree(): ExampleTreeNodeDto[] {
+    return ensureLoaded().tree;
+}
+
+export function findExample(id: string): ExampleItem | undefined {
+    return ensureLoaded().items.get(id);
+}
+
+declare global {
+    var __skkmConsolePatched: boolean | undefined;
+    var __skkmLogStorage: AsyncLocalStorage<string[]> | undefined;
+}
+
+function getLogStorage(): AsyncLocalStorage<string[]> {
+    if (!globalThis.__skkmLogStorage) {
+        globalThis.__skkmLogStorage = new AsyncLocalStorage<string[]>();
+    }
+    if (!globalThis.__skkmConsolePatched) {
+        const originalLog = console.log.bind(console);
+        console.log = (...args: unknown[]) => {
+            const buffer = globalThis.__skkmLogStorage?.getStore();
+            if (buffer) {
+                buffer.push(format(...args));
+            } else {
+                originalLog(...args);
+            }
+        };
+        globalThis.__skkmConsolePatched = true;
+    }
+    return globalThis.__skkmLogStorage;
+}
+
+/** Выполняет пример и перехватывает весь вывод console.log (аналог Console.SetOut в C#). */
+export async function runExampleCapturingOutput(
+    item: ExampleItem
+): Promise<{ kkm: SkkmConnector; output: string }> {
+    const lines: string[] = [];
+    const storage = getLogStorage();
+    const kkm = await storage.run(lines, () => item.run());
+    return {
+        kkm,
+        output: lines.join("\n").trimEnd(),
     };
 }

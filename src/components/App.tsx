@@ -1,206 +1,414 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AlertCircle, Copy } from "lucide-react";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
-import type { ConnectionSettings } from "@/lib/connectionSettings";
-import type { ExampleTreeNode } from "@/lib/exampleHost";
+import {
+    DEFAULT_CONNECTION_SETTINGS,
+    type ConnectionSettingsData,
+} from "@/lib/connectionSettings";
+import type { ExampleItemDto, ExampleTreeNodeDto } from "@/lib/exampleHost";
 import { ConnectionPanel } from "./ConnectionPanel";
 import { ExampleTree } from "./ExampleTree";
 import { CodeViewer } from "./CodeViewer";
 import { ResponsePanel } from "./ResponsePanel";
+import { DocTooltip, type DocTipState } from "./DocTooltip";
 
-const STORAGE_KEY = "skkm-demo-connection";
+const STORAGE_KEY = "skkm-demo-connection-v2";
 
-function daysAgoIso(days: number): string {
-    const d = new Date();
-    d.setDate(d.getDate() - days);
-    return d.toISOString().slice(0, 10);
+let clientConnectionCache: ConnectionSettingsData | null = null;
+const connectionListeners = new Set<() => void>();
+
+function getClientConnectionSnapshot(): ConnectionSettingsData {
+    if (clientConnectionCache) return clientConnectionCache;
+    let next = DEFAULT_CONNECTION_SETTINGS;
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            next = { ...DEFAULT_CONNECTION_SETTINGS, ...JSON.parse(raw) };
+        }
+    } catch {
+        next = DEFAULT_CONNECTION_SETTINGS;
+    }
+    clientConnectionCache = next;
+    return next;
 }
 
-const DEFAULT_CONNECTION: ConnectionSettings = {
-    host: "localhost",
-    port: 4398,
-    token: "",
-    device: "Emu",
-    cashier: "Иванов А.И.",
-    cashierVatin: "500100732259",
-    documentId: "",
-    shiftsFrom: daysAgoIso(7),
-    shiftsTo: daysAgoIso(0),
+function getServerConnectionSnapshot(): ConnectionSettingsData {
+    return DEFAULT_CONNECTION_SETTINGS;
+}
+
+function subscribeConnection(listener: () => void): () => void {
+    connectionListeners.add(listener);
+    return () => connectionListeners.delete(listener);
+}
+
+function updateStoredConnection(
+    updater:
+        | ConnectionSettingsData
+        | ((prev: ConnectionSettingsData) => ConnectionSettingsData)
+): void {
+    const prev = getClientConnectionSnapshot();
+    const next = typeof updater === "function" ? updater(prev) : updater;
+    clientConnectionCache = next;
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+        // localStorage недоступен
+    }
+    for (const listener of connectionListeners) listener();
+}
+
+function subscribeNarrowViewport(listener: () => void): () => void {
+    const mq = window.matchMedia("(max-width: 879px)");
+    mq.addEventListener("change", listener);
+    return () => mq.removeEventListener("change", listener);
+}
+
+function getNarrowSnapshot(): boolean {
+    return window.matchMedia("(max-width: 879px)").matches;
+}
+
+function getNarrowServerSnapshot(): boolean {
+    return false;
+}
+
+type StatusKind = "idle" | "ok" | "error";
+
+interface CachedResult {
+    response: string;
+    statusText: string;
+    statusKind: StatusKind;
+}
+
+const STATUS_TEXT_COLOR: Record<StatusKind, string> = {
+    ok: "text-[#62C073]",
+    error: "text-[#E06C75]",
+    idle: "text-[#7E7E86]",
 };
 
-type Status = "idle" | "running" | "ok" | "error";
-
-const STATUS_DOT: Record<Status, string> = {
-    idle: "bg-[#3f8f53]",
-    running: "bg-[#7e7e86]",
-    ok: "bg-[#62c073]",
-    error: "bg-[#e06c75]",
-};
-
-function ResizeHandle() {
+function GridSplitter() {
     return (
-        <PanelResizeHandle className="group relative w-[1px] shrink-0 bg-[#2c2c32] outline-none">
-            <div className="absolute inset-y-0 -left-1 -right-1 group-hover:bg-[#3f8f53]/30 group-data-[resize-handle-active]:bg-[#3f8f53]/50" />
+        <PanelResizeHandle className="group relative w-[6px] shrink-0 bg-transparent outline-none">
+            <div className="mx-auto h-full w-[2px] rounded transition-colors group-hover:bg-[#3D3D46] group-data-[resize-handle-active]:bg-[#0078D4]" />
         </PanelResizeHandle>
     );
 }
 
-function flattenItems(nodes: ExampleTreeNode[]): { id: string; title: string; method: string }[] {
-    return nodes.flatMap((n) => [...n.items, ...flattenItems(n.children)]);
-}
-
 export function App() {
-    const [connection, setConnection] = useState<ConnectionSettings>(DEFAULT_CONNECTION);
-    const [groups, setGroups] = useState<ExampleTreeNode[]>([]);
-    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const connection = useSyncExternalStore(
+        subscribeConnection,
+        getClientConnectionSnapshot,
+        getServerConnectionSnapshot
+    );
+    const isNarrow = useSyncExternalStore(
+        subscribeNarrowViewport,
+        getNarrowSnapshot,
+        getNarrowServerSnapshot
+    );
+
+    const [tree, setTree] = useState<ExampleTreeNodeDto[]>([]);
+    const [loadingTree, setLoadingTree] = useState(true);
+    const [treeError, setTreeError] = useState<string | null>(null);
+    const [selectedExample, setSelectedExample] = useState<ExampleItemDto | null>(null);
+
     const [source, setSource] = useState("");
-    const [response, setResponse] = useState("");
-    const [status, setStatus] = useState<Status>("idle");
-    const [statusText, setStatusText] = useState("Выберите запрос");
-    const [copied, setCopied] = useState(false);
+    const sourceCache = useRef<Map<string, string>>(new Map());
+    const resultsRef = useRef<Map<string, CachedResult>>(new Map());
+    const selectedIdRef = useRef<string | null>(null);
+
+    const [currentResponse, setCurrentResponse] = useState("");
+    const [statusText, setStatusText] = useState("");
+    const [statusKind, setStatusKind] = useState<StatusKind>("idle");
+    const [isRunning, setIsRunning] = useState(false);
+
+    const [copyTip, setCopyTip] = useState("Копировать");
+    const [docTip, setDocTip] = useState<DocTipState | null>(null);
 
     useEffect(() => {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            try {
-                setConnection({ ...DEFAULT_CONNECTION, ...JSON.parse(saved) });
-            } catch {
-                // игнорируем битые данные
-            }
+        let cancelled = false;
+        fetch("/api/examples")
+            .then((r) => {
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                return r.json();
+            })
+            .then((data: ExampleTreeNodeDto[]) => {
+                if (cancelled) return;
+                setTree(data);
+                setTreeError(null);
+            })
+            .catch((err) => {
+                if (cancelled) return;
+                setTreeError("Не удалось загрузить коллекцию: " + String(err));
+            })
+            .finally(() => {
+                if (!cancelled) setLoadingTree(false);
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const handleSelectExample = useCallback((item: ExampleItemDto) => {
+        selectedIdRef.current = item.id;
+        setSelectedExample(item);
+        setDocTip(null);
+        setCopyTip("Копировать");
+
+        const cachedRes = resultsRef.current.get(item.id) ?? {
+            response: "",
+            statusText: "",
+            statusKind: "idle" as StatusKind,
+        };
+        setCurrentResponse(cachedRes.response);
+        setStatusText(cachedRes.statusText);
+        setStatusKind(cachedRes.statusKind);
+
+        const cachedSrc = sourceCache.current.get(item.id);
+        if (cachedSrc !== undefined) {
+            setSource(cachedSrc);
+        } else {
+            fetch(`/api/source?id=${encodeURIComponent(item.id)}`)
+                .then((r) => r.json())
+                .then((data: { source?: string }) => {
+                    const text = data.source ?? "";
+                    sourceCache.current.set(item.id, text);
+                    if (selectedIdRef.current === item.id) {
+                        setSource(text);
+                    }
+                })
+                .catch(() => {
+                    if (selectedIdRef.current === item.id) {
+                        setSource("");
+                    }
+                });
         }
     }, []);
 
-    useEffect(() => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(connection));
-    }, [connection]);
-
-    useEffect(() => {
-        fetch("/api/examples")
-            .then((r) => r.json())
-            .then((data: ExampleTreeNode[]) => {
-                setGroups(data);
-                const first = flattenItems(data)[0];
-                if (first) setSelectedId(first.id);
-            })
-            .catch((err) => setResponse(String(err)));
-    }, []);
-
-    useEffect(() => {
-        if (!selectedId) return;
-        setResponse("");
-        setStatus("idle");
-        const item = flattenItems(groups).find((i) => i.id === selectedId);
-        setStatusText(item?.title ?? "Выберите запрос");
-        fetch(`/api/source?id=${encodeURIComponent(selectedId)}`)
-            .then((r) => r.json())
-            .then((data: { source: string }) => setSource(data.source ?? ""));
-    }, [selectedId, groups]);
+    function setResultForItem(
+        itemId: string,
+        response: string,
+        nextStatusText: string,
+        nextStatusKind: StatusKind
+    ) {
+        resultsRef.current.set(itemId, {
+            response,
+            statusText: nextStatusText,
+            statusKind: nextStatusKind,
+        });
+        if (selectedIdRef.current === itemId) {
+            setCurrentResponse(response);
+            setStatusText(nextStatusText);
+            setStatusKind(nextStatusKind);
+        }
+    }
 
     async function handleRun() {
-        if (!selectedId) {
-            setStatus("idle");
-            setStatusText("Выберите запрос");
+        const item = selectedExample;
+        if (!item) {
+            setStatusText("Выберите пример");
+            setStatusKind("idle");
             return;
         }
-        setStatus("running");
+
+        setIsRunning(true);
+        setResultForItem(item.id, "", "Выполняется…", "idle");
+
         try {
             const res = await fetch("/api/run", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ exampleId: selectedId, connection }),
+                body: JSON.stringify({ exampleId: item.id, connection }),
             });
-            const data = await res.json();
+            const data = (await res.json()) as {
+                response?: string;
+                statusText?: string;
+                statusKind?: StatusKind;
+                guid?: string;
+            };
 
-            if (res.status === 400) {
-                setResponse(data.error ?? "Ошибка запроса");
-                setStatus("idle");
-                setStatusText("Проверьте подключение");
-                return;
+            if (data.guid) {
+                updateStoredConnection((prev) => ({ ...prev, guid: data.guid! }));
             }
 
-            setResponse(
-                JSON.stringify(
-                    { Result: data.Result, Code: data.Code, Description: data.Description, Success: data.Success },
-                    null,
-                    2
-                )
+            setResultForItem(
+                item.id,
+                data.response ?? "",
+                data.statusText ?? (res.ok ? "OK" : "Error"),
+                data.statusKind ?? (res.ok ? "ok" : "error")
             );
-            setStatus(data.Success ? "ok" : "error");
-
-            if (data.Success && data.documentId) {
-                setConnection((c) => ({ ...c, documentId: data.documentId }));
-            }
         } catch (err) {
-            setResponse(String(err));
-            setStatus("error");
+            setResultForItem(item.id, String(err), "Error", "error");
+        } finally {
+            setIsRunning(false);
         }
     }
 
-    function handleCopy() {
-        navigator.clipboard.writeText(source);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
+    async function handleCancel() {
+        try {
+            await fetch("/api/cancel", { method: "POST" });
+        } catch {
+            // игнорируем сетевую ошибку отмены
+        }
     }
 
+    async function handleAbout() {
+        try {
+            const head = await fetch("/api/about", { method: "HEAD" });
+            if (!head.ok) {
+                setStatusText("PDF не найден");
+                setStatusKind("error");
+                return;
+            }
+            window.open("/api/about", "_blank", "noopener,noreferrer");
+        } catch {
+            setStatusText("PDF не найден");
+            setStatusKind("error");
+        }
+    }
+
+    async function handleCopy() {
+        if (!source) return;
+        try {
+            await navigator.clipboard.writeText(source);
+            setCopyTip("Скопировано");
+        } catch {
+            // буфер обмена недоступен
+        }
+    }
+
+    const leftPane = (
+        <div className="flex h-full min-h-0 flex-col gap-[6px]">
+            {/* О ПРОГРАММЕ */}
+            <div className="flex min-h-[38px] shrink-0 items-center justify-between rounded-[6px] border border-[#2C2C32] bg-[#1E1E22] px-[12px] py-[6px]">
+                <span className="text-[11px] font-semibold text-[#7E7E86] uppercase select-none">
+                    О ПРОГРАММЕ
+                </span>
+                <button
+                    type="button"
+                    title="Открыть справку (PDF)"
+                    onClick={handleAbout}
+                    className="flex h-[28px] w-[28px] cursor-pointer items-center justify-center rounded-[4px] border border-[#38383E] bg-[#2D2D32] text-[#E6E6EA] transition-colors hover:bg-[#38383E]"
+                >
+                    <AlertCircle size={16} />
+                </button>
+            </div>
+
+            {/* ПОДКЛЮЧЕНИЕ + КОЛЛЕКЦИЯ */}
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[6px] border border-[#2C2C32] bg-[#1E1E22] p-[12px]">
+                <ConnectionPanel
+                    value={connection}
+                    onChange={updateStoredConnection}
+                    selectedExample={selectedExample}
+                />
+                <ExampleTree
+                    tree={tree}
+                    selectedId={selectedExample?.id ?? null}
+                    onSelect={handleSelectExample}
+                    loading={loadingTree}
+                    error={treeError}
+                />
+            </div>
+        </div>
+    );
+
+    const requestCard = (
+        <div className="flex h-full min-h-[260px] min-w-0 flex-col overflow-hidden rounded-[6px] border border-[#2C2C32] bg-[#1B1B1F]">
+            <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-[#2C2C32] bg-[#232327] px-[12px]">
+                <span className="text-[11px] font-semibold text-[#7E7E86] uppercase select-none">
+                    ЗАПРОС
+                </span>
+                <button
+                    type="button"
+                    title={copyTip}
+                    onClick={handleCopy}
+                    className="flex h-[28px] w-[28px] cursor-pointer items-center justify-center rounded-[4px] border border-[#38383E] bg-[#2D2D32] text-[#E6E6EA] transition-colors hover:bg-[#38383E]"
+                >
+                    <Copy size={15} />
+                </button>
+            </div>
+            <div className="min-h-0 flex-1">
+                <CodeViewer code={source} onTipChange={setDocTip} />
+            </div>
+        </div>
+    );
+
+    const rightPane = (
+        <div className="flex h-full min-h-0 min-w-0 flex-col">
+            {/* Верхняя панель запроса */}
+            <div className="mb-[10px] flex shrink-0 flex-wrap items-center justify-between gap-[8px] rounded-[6px] border border-[#2C2C32] bg-[#1E1E22] px-[12px] py-[8px]">
+                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[#E6E6EA]">
+                    {selectedExample ? `${selectedExample.methodName}()` : "Выберите запрос"}
+                </span>
+
+                <div className="flex shrink-0 items-center">
+                    <span
+                        className={`mr-[14px] min-w-[48px] text-right text-[14px] font-bold ${STATUS_TEXT_COLOR[statusKind]}`}
+                    >
+                        {statusText}
+                    </span>
+
+                    <button
+                        type="button"
+                        onClick={handleRun}
+                        disabled={isRunning}
+                        className="cursor-pointer rounded-[4px] bg-[#0078D4] px-[18px] py-[6px] text-[14px] font-medium text-white transition-colors hover:bg-[#1A86D9] active:bg-[#006CBE] disabled:cursor-not-allowed disabled:bg-[#333338] disabled:text-[#7E7E86]"
+                    >
+                        Выполнить
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleCancel}
+                        disabled={!isRunning}
+                        className="ml-[8px] cursor-pointer rounded-[4px] border border-[#3A3A40] bg-[#2D2D32] px-[18px] py-[6px] text-[14px] font-medium text-[#E6E6EA] transition-colors hover:bg-[#36363C] active:bg-[#252529] disabled:cursor-not-allowed disabled:border-[#323238] disabled:bg-[#29292E] disabled:text-[#6E6E76]"
+                    >
+                        Отменить
+                    </button>
+                </div>
+            </div>
+
+            {/* Блоки ЗАПРОС / ОТВЕТ */}
+            {isNarrow ? (
+                <div className="flex flex-col gap-[10px]">
+                    <div className="h-[360px]">{requestCard}</div>
+                    <div className="h-[300px]">
+                        <ResponsePanel response={currentResponse} onTipChange={setDocTip} />
+                    </div>
+                </div>
+            ) : (
+                <div className="min-h-0 flex-1">
+                    <PanelGroup direction="horizontal" autoSaveId="skkm-demo-req-res-v2">
+                        <Panel defaultSize={50} minSize={20}>
+                            {requestCard}
+                        </Panel>
+                        <GridSplitter />
+                        <Panel defaultSize={50} minSize={20}>
+                            <ResponsePanel response={currentResponse} onTipChange={setDocTip} />
+                        </Panel>
+                    </PanelGroup>
+                </div>
+            )}
+        </div>
+    );
+
     return (
-        <div className="h-screen bg-[#17171a] text-[#e4e4e7]">
-            <PanelGroup direction="horizontal" autoSaveId="skkm-demo-layout">
-                <Panel defaultSize={20} minSize={14} maxSize={40}>
-                    <div className="flex h-full flex-col overflow-hidden border-r border-[#2c2c32]">
-                        <ConnectionPanel value={connection} onChange={setConnection} />
-                        <div className="border-t border-[#2c2c32]" />
-                        <ExampleTree groups={groups} selectedId={selectedId} onSelect={setSelectedId} />
-                    </div>
-                </Panel>
-
-                <ResizeHandle />
-
-                <Panel minSize={30}>
-                    <div className="flex h-full min-w-0 flex-col">
-                        <div className="flex items-center gap-3 border-b border-[#2c2c32] px-4 py-2.5">
-                            <span className={`h-2.5 w-2.5 shrink-0 rounded-[3px] ${STATUS_DOT[status]}`} />
-                            <span className="flex-1 text-[13px] font-medium truncate">{statusText}</span>
-                            <button
-                                onClick={handleRun}
-                                disabled={status === "running"}
-                                className="shrink-0 rounded bg-[#3f8f53] px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#4aa361] disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                {status === "running" ? "Выполняется…" : "Выполнить"}
-                            </button>
-                        </div>
-
-                        <PanelGroup direction="horizontal" autoSaveId="skkm-demo-request-response">
-                            <Panel defaultSize={50} minSize={20}>
-                                <div className="flex h-full min-w-0 flex-col">
-                                    <div className="flex items-center justify-between border-b border-[#2c2c32] px-4 py-2">
-                                        <span className="text-[11px] font-semibold tracking-wide text-[#7e7e86] uppercase">
-                                            Запрос
-                                        </span>
-                                        <button
-                                            onClick={handleCopy}
-                                            title="Копировать"
-                                            className="rounded p-1.5 text-[#c9c9cf] hover:bg-[#222226]"
-                                        >
-                                            {copied ? <Check size={14} /> : <Copy size={14} />}
-                                        </button>
-                                    </div>
-                                    <div className="min-h-0 flex-1">
-                                        <CodeViewer code={source} />
-                                    </div>
-                                </div>
-                            </Panel>
-
-                            <ResizeHandle />
-
-                            <Panel minSize={20}>
-                                <ResponsePanel response={response} />
-                            </Panel>
-                        </PanelGroup>
-                    </div>
-                </Panel>
-            </PanelGroup>
+        <div className="h-screen w-full overflow-hidden bg-[#17171A] p-[10px] text-[#E6E6EA]">
+            {isNarrow ? (
+                <div className="flex h-full flex-col gap-[10px] overflow-y-auto">
+                    <div className="shrink-0">{leftPane}</div>
+                    <div className="shrink-0 pb-4">{rightPane}</div>
+                </div>
+            ) : (
+                <PanelGroup direction="horizontal" autoSaveId="skkm-demo-main-v2">
+                    <Panel defaultSize={24} minSize={18} maxSize={38}>
+                        {leftPane}
+                    </Panel>
+                    <GridSplitter />
+                    <Panel minSize={40}>{rightPane}</Panel>
+                </PanelGroup>
+            )}
+            <DocTooltip tip={docTip} />
         </div>
     );
 }

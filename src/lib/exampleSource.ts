@@ -1,107 +1,98 @@
-// src/lib/exampleSource.ts (полностью, финальная версия)
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { basename, join } from "node:path";
+
+let cachedFileIndex: Map<string, string> | null = null;
+
+function walkTsFiles(dir: string, map: Map<string, string>): void {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir)) {
+        const full = join(dir, entry);
+        const st = statSync(full);
+        if (st.isDirectory()) {
+            walkTsFiles(full, map);
+        } else if (entry.endsWith(".ts") && entry !== "index.ts") {
+            const key = basename(entry).toLowerCase();
+            if (!map.has(key)) {
+                map.set(key, full);
+            }
+        }
+    }
+}
+
+function getFileIndex(): Map<string, string> {
+    if (cachedFileIndex) return cachedFileIndex;
+    const map = new Map<string, string>();
+    const examplesDir = join(process.cwd(), "src", "lib", "examples");
+    walkTsFiles(examplesDir, map);
+    cachedFileIndex = map;
+    return map;
+}
+
+export function rawExampleText(className: string): string | null {
+    const path = getFileIndex().get((className + ".ts").toLowerCase());
+    if (!path) return null;
+    try {
+        return readFileSync(path, "utf-8");
+    } catch {
+        return null;
+    }
+}
 
 /**
- * Читает исходник примера с диска — аналог ExampleSource.cs.
- *
- * Два формата файлов в lib/examples/:
- * 1. Одиночный пример: export default { ... async run({ kkm, ... }) { ... } };
- *    — вырезаем тело run(...).
- * 2. Групповой файл (класс с методами + массив ExampleDefinition): ищем
- *    строку `id: "..."`, по соседней строке `run: (s) => examples.method(s)`
- *    определяем имя метода и вырезаем тело именно этого метода класса.
+ * Имя вызываемого метода коннектора (последний await connector.X() — как в ExampleSource.cs).
  */
-export function readExampleSource(id: string): string {
-    const dir = join(process.cwd(), "src", "lib", "examples");
-    const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
-
-    for (const file of files) {
-        let text: string;
-        try {
-            text = readFileSync(join(dir, file), "utf-8");
-        } catch {
-            continue;
-        }
-
-        const idMarker = `id: "${id}"`;
-        const idIndex = text.indexOf(idMarker);
-        if (idIndex < 0) continue;
-
-        // Групповой файл: ищем "run: (...) => examples.methodName(" рядом с найденным id.
-        const runField = text.slice(idIndex).match(/run:\s*\([^)]*\)\s*=>\s*examples\.(\w+)\(/);
-        if (runField) {
-            const method = extractMethod(text, runField[1]);
-            if (method) return method;
-        }
-
-        // Одиночный файл: export default { ... async run(...) { ... } };
-        const singleStart = text.indexOf("async run(");
-        if (singleStart >= 0) {
-            return extractBraceBlock(text, singleStart);
-        }
-
-        return text.trim();
-    }
-
-    return "";
-}
-
-function extractMethod(text: string, methodName: string): string | null {
-    const re = new RegExp(`(?:async\\s+)?${methodName}\\s*\\([^)]*\\)\\s*\\{`);
-    const match = re.exec(text);
-    if (!match) return null;
-    return extractBraceBlock(text, match.index);
-}
-
-/** Считает скобки от найденного индекса, чтобы вырезать ровно один блок { ... }. */
-function extractBraceBlock(text: string, start: number): string {
-    const parenStart = text.indexOf("(", start);
-    if (parenStart < 0) return text.slice(start).trim();
-
-    // Сначала пропускаем список параметров, считая только круглые скобки.
-    // Фигурные скобки внутри деструктуризации параметра (например,
-    // `{ kkm, deviceName }: Sample`) при этом не мешают — они не круглые.
-    let parenDepth = 0;
-    let afterParams = -1;
-    for (let i = parenStart; i < text.length; i++) {
-        if (text[i] === "(") parenDepth++;
-        else if (text[i] === ")") {
-            parenDepth--;
-            if (parenDepth === 0) {
-                afterParams = i + 1;
-                break;
-            }
-        }
-    }
-    if (afterParams < 0) return text.slice(start).trim();
-
-    // Теперь ищем настоящее начало тела функции — уже после списка параметров.
-    const bodyStart = text.indexOf("{", afterParams);
-    if (bodyStart < 0) return text.slice(start).trim();
-
-    let depth = 0;
-    let end = -1;
-    for (let i = bodyStart; i < text.length; i++) {
-        if (text[i] === "{") depth++;
-        else if (text[i] === "}") {
-            depth--;
-            if (depth === 0) {
-                end = i;
-                break;
-            }
-        }
-    }
-    if (end < 0) return text.slice(start).trim();
-
-    return unindent(text.slice(start, end + 1));
+export function connectorMethod(className: string, fallback: string): string {
+    const raw = rawExampleText(className);
+    if (!raw) return fallback;
+    const matches = [...raw.matchAll(/await\s+(?:kkm|connector)\.([A-Za-z0-9]+)\s*\(/g)];
+    return matches.length > 0 ? matches[matches.length - 1]![1]! : fallback;
 }
 
 function unindent(text: string): string {
-    const lines = text.split("\n");
-    const pad = Math.min(
-        ...lines.filter((l) => l.trim().length > 0).map((l) => l.length - l.trimStart().length)
-    );
-    if (!Number.isFinite(pad) || pad <= 0) return text;
+    const lines = text.replace(/\r\n/g, "\n").split("\n");
+    const nonEmpty = lines.filter((l) => l.trim().length > 0);
+    if (nonEmpty.length === 0) return text;
+    const pad = Math.min(...nonEmpty.map((l) => l.length - l.trimStart().length));
+    if (pad <= 0) return lines.join("\n");
     return lines.map((l) => (l.length >= pad ? l.slice(pad) : l)).join("\n");
+}
+
+function extractRbSoftImports(text: string): string[] {
+    const match = /import\s*\{([\s\S]*?)\}\s*from\s*["']RBSoftSkkm["']/.exec(text);
+    if (!match) return ["SkkmConnector"];
+    const names = match[1]!
+        .split(",")
+        .map((s) => s.replace(/\btype\s+/g, "").trim())
+        .filter(Boolean);
+    const rest = names.filter((n) => n !== "SkkmConnector");
+    return ["SkkmConnector", ...rest];
+}
+
+/** Вырезает чистое тело метода run() примера (без деструктуризации this и return connector). */
+export function extractDisplayBody(rawText: string): string {
+    const text = rawText.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+    const runMatch = /(?:override\s+)?async\s+run\s*\([^)]*\)\s*(?::\s*[^{]+)?\{/.exec(text);
+    if (!runMatch) return text.trim();
+
+    const braceStart = runMatch.index + runMatch[0].length - 1;
+    const returnMatch = /\n[ \t]*return\s+connector\s*;[ \t]*\n[ \t]*\}/.exec(text.slice(braceStart));
+    const end = returnMatch ? braceStart + returnMatch.index : text.lastIndexOf("}");
+    if (end <= braceStart) return text.trim();
+
+    let body = unindent(text.slice(braceStart + 1, end).trimEnd());
+    body = body.replace(/^\n?const\s*\{[\s\S]*?\}\s*=\s*this\s*;\s*\n?/, "\n");
+    body = body.replace(/\nreturn\s+connector\s*;\s*$/, "").trimEnd();
+    if (!body.startsWith("\n")) {
+        body = "\n" + body;
+    }
+    return body;
+}
+
+/** Форматирует исходник примера для панели «ЗАПРОС» (аналог ExampleSource.FormatForDisplay). */
+export function formatExampleForDisplay(className: string): string {
+    const raw = rawExampleText(className);
+    if (!raw) return "";
+    const imports = extractRbSoftImports(raw);
+    const body = extractDisplayBody(raw);
+    return `import { ${imports.join(", ")} } from "RBSoftSkkm";\n\nconst connector = new SkkmConnector();` + body + "\n";
 }
