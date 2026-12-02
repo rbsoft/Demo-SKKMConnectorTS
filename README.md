@@ -6,8 +6,6 @@
 
 По сути это интерактивный справочник: слева — дерево примеров по группам API, справа — что отправляем в коннектор и что получаем от Сервера ККМ.
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 # Требования
 
 **Node.js 18+** и **npm**.  
@@ -65,25 +63,6 @@
 
 ```powershell
 cd skkm-demo-next
-=======
- 
-## Запуск
- 
-Приложение ссылается на локальный пакет `RBSoftSkkm` через `file:`-путь
-в `package.json`:
- 
-```json
-"dependencies": {
-  "RBSoftSkkm": "file:vendor/RBSoftSkkm/RBSoftSkkm-1.0.0.tgz"
-}
-```
- 
-1. Убедитесь, что `.tgz`-пакет собран (если его ещё нет — соберите коннектор:
-   `npm run build && npm pack` в папке `vendor/RBSoftSkkm`, см.
-   [README коннектора](https://github.com/rbsoft/SKKMConnectorTS)).
-2. Установите зависимости и запустите:
-```bash
->>>>>>> 4ae4bd665f28cde53756624036d143e5bf66c981
 npm install
 npm run dev
 ```
@@ -99,7 +78,6 @@ npm run dev
 - Token (не обяз.) — токен для авторизации пользователя (`api_key`). Не используется при включённом «Анонимный доступ» в настройках пользователей Сервера ККМ.
 - DeviceName (обяз.) — имя ККМ.
 
-<<<<<<< HEAD
 В выпадающем списке DeviceName показываются ККМ, доступные на сервере:
 
 ![Список ККТ](images/docs/demo_connection.png)
@@ -165,4 +143,3 @@ npm run dev
  
 **Разработчик:** Ершов Евгений / RBSoft · [rbsoft.ru](https://rbsoft.ru) ·
 [online@rbsoft.ru](mailto:online@rbsoft.ru)
->>>>>>> 4ae4bd665f28cde53756624036d143e5bf66c981
