@@ -252,21 +252,6 @@ export function App() {
         }
     }
 
-    async function handleAbout() {
-        try {
-            const head = await fetch("/api/about", { method: "HEAD" });
-            if (!head.ok) {
-                setStatusText("PDF не найден");
-                setStatusKind("error");
-                return;
-            }
-            window.open("/api/about", "_blank", "noopener,noreferrer");
-        } catch {
-            setStatusText("PDF не найден");
-            setStatusKind("error");
-        }
-    }
-
     async function handleCopy() {
         if (!source) return;
         try {
@@ -280,17 +265,17 @@ export function App() {
     const leftPane = (
         <div className="flex h-full min-h-0 flex-col gap-[6px]">
             {/* О ПРОГРАММЕ */}
-            <div className="flex min-h-[38px] shrink-0 items-center justify-between rounded-[6px] border border-[#2C2C32] bg-[#1E1E22] px-[12px] py-[6px]">
-                <span className="text-[11px] font-semibold text-[#7E7E86] uppercase select-none">
-                    О ПРОГРАММЕ
+            <div className="flex min-h-[38px] shrink-0 items-center justify-between rounded-[6px] border border-[#2C2C32] bg-[#1E1E22] px-[12px] py-[5px]">
+                <span className="text-[11px] leading-[15px] font-semibold text-[#7E7E86] uppercase select-none">
+                    О программе
                 </span>
                 <button
                     type="button"
-                    title="Открыть справку (PDF)"
-                    onClick={handleAbout}
-                    className="flex h-[28px] w-[28px] cursor-pointer items-center justify-center rounded-[4px] border border-[#38383E] bg-[#2D2D32] text-[#E6E6EA] transition-colors hover:bg-[#38383E]"
+                    title="Открыть справку"
+                    onClick={() => window.open("/api/help", "_blank")}
+                    className="flex h-[28px] w-[28px] cursor-pointer items-center justify-center rounded-[4px] border border-[#3E3E44] bg-[#323236] text-[#F0F0F4] transition-colors hover:bg-[#3D3D42] active:bg-[#2B2B2F] focus-visible:outline-1 focus-visible:outline-[#0078D4]"
                 >
-                    <AlertCircle size={16} />
+                    <AlertCircle size={16} strokeWidth={1.85} />
                 </button>
             </div>
 
